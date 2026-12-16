@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17132d">
+<title>KUJI DRAW</title>
+<style>
+:root{--bg:#100d20;--panel:#211b3c;--panel2:#2c2450;--purple:#6d4bd1;--purple2:#a98aff;--orange:#ff7a25;--cream:#fff4dc;--muted:#aaa3c7;--line:#51466f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#433078 0,#1b1632 42%,#0e0b1b 100%);color:#fff;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px 20px 50px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#ffb44b,#f45d22);display:grid;place-items:center;font-size:23px;box-shadow:0 7px 22px #ff762744}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand small{display:block;color:#bdb4db;font-size:11px;letter-spacing:2px;margin-top:2px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #66588e;background:#342a58;color:white;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px}.btn:hover{filter:brightness(1.18)}.btn.primary{background:linear-gradient(135deg,#ff9a36,#f15a24);border:0;color:#29142a;box-shadow:0 5px 18px #f56d3033}.btn.ghost{background:#211b3c}
+.hero{border:1px solid #5a4a82;border-radius:18px;padding:20px 22px;background:linear-gradient(110deg,#34275cdd,#201a3bdd);box-shadow:0 18px 45px #05030d55;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px}
+.hero .eyebrow{color:#c4aaff;font-size:11px;letter-spacing:3px;font-weight:800}.hero h2{margin:6px 0 4px;font-size:clamp(20px,3vw,30px)}.hero p{margin:0;color:#c5bddb;font-size:13px}.hero-mark{font-size:44px;filter:drop-shadow(0 5px 14px #ff8b3d66)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:#211b3c;border:1px solid #493d6d;border-radius:13px;padding:13px 15px}.stat span{display:block;color:#aaa1c9;font-size:11px}.stat strong{font-size:25px;display:block;margin-top:2px}.stat strong em{font-style:normal;font-size:12px;color:#c2b9d9;margin-left:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}.board,.sidecard{background:linear-gradient(145deg,#292149,#1d1835);border:1px solid #51446f;border-radius:17px;box-shadow:0 15px 38px #05030c55}.board{padding:17px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.section-head h3{margin:0;font-size:16px}.section-head small{color:#aaa1c9;font-size:11px}.ticket-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.ticket{aspect-ratio:1.13;border:1px solid #ffb05e;border-radius:7px;background:linear-gradient(145deg,#ff9b36,#ef5b20 72%,#d8441d);color:#642a19;position:relative;overflow:hidden;box-shadow:inset 0 1px #ffd18c,0 3px 7px #09061177;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s,filter .15s;padding:4px}
+.ticket:before,.ticket:after{content:"";position:absolute;border:1px solid #ffd08a88;border-radius:50%;width:70%;height:70%;transform:rotate(-28deg)}.ticket:after{width:45%;height:45%;border-color:#8d391b66}
+.ticket:hover:not(:disabled){transform:translateY(-3px) scale(1.025);filter:brightness(1.12)}.ticket:disabled{cursor:default;filter:grayscale(.7);opacity:.42}.ticket .tlabel{font-weight:1000;font-size:clamp(12px,1.8vw,19px);z-index:1;text-shadow:0 1px #ffd89b}.ticket .tnum{font-size:9px;font-weight:800;z-index:1;letter-spacing:1px}.ticket.drawn{background:linear-gradient(145deg,#51486b,#302a47);border-color:#746a8b;color:#d4cde6;box-shadow:none}.ticket.drawn:before,.ticket.drawn:after{display:none}.ticket.drawn .tlabel{font-size:11px;text-shadow:none}
+.empty{padding:34px 15px;text-align:center;color:#b9b0d0;border:1px dashed #655887;border-radius:12px}.empty b{display:block;color:#fff;margin-bottom:5px}
+.side{display:grid;gap:12px}.sidecard{padding:16px}.sidecard h3{font-size:14px;margin:0 0 12px}.prize-list{display:grid;gap:8px}.prize-row{display:flex;align-items:center;justify-content:space-between;background:#17132b;border:1px solid #40365d;border-radius:9px;padding:9px 10px;gap:8px}.prize-name{font-weight:800;font-size:13px}.prize-sub{font-size:10px;color:#aaa1c9;margin-top:2px}.prize-count{font-weight:900;color:#ffc078;font-size:17px;white-space:nowrap}.history{display:grid;gap:7px;max-height:260px;overflow:auto}.history-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding-bottom:7px;border-bottom:1px solid #3d3457}.history-row span:last-child{color:#ffc078;font-weight:800}.muted{color:#aaa1c9;font-size:11px;line-height:1.6}
+.setup{margin-top:16px}.setup summary{cursor:pointer;font-weight:800;font-size:13px;color:#d8ccff;list-style:none;display:flex;justify-content:space-between}.setup summary::-webkit-details-marker{display:none}.setup-body{padding-top:15px}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.field label{display:block;color:#bcb2d7;font-size:10px;margin:0 0 5px}.field input{width:100%;background:#151128;border:1px solid #554875;color:white;border-radius:8px;padding:12px;min-height:46px}.prize-editor{display:grid;grid-template-columns:1fr 90px 36px;gap:7px;margin:8px 0}.prize-editor input{min-width:0;background:#151128;border:1px solid #554875;color:white;border-radius:8px;padding:12px;min-height:46px}.remove{border:1px solid #6c5265;background:#3a2439;color:#ffc1b3;border-radius:8px}.setup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.overlay{position:fixed;inset:0;background:#090611dc;display:none;place-items:center;padding:20px;z-index:10;backdrop-filter:blur(8px)}.overlay.show{display:grid}.reveal{width:min(430px,100%);text-align:center;background:linear-gradient(150deg,#35265f,#1d1835);border:1px solid #8067b7;border-radius:22px;padding:24px;box-shadow:0 25px 90px #000a;animation:pop .35s ease}.reveal-card{width:160px;height:205px;margin:8px auto 18px;border-radius:13px;background:linear-gradient(145deg,#ffad48,#ed5723);border:5px solid #ffd18a;display:grid;place-items:center;color:#6d2a17;box-shadow:0 12px 35px #ff6c3155;animation:flip .65s ease}.reveal-card strong{font-size:56px;text-shadow:0 2px #ffd99d}.reveal h2{margin:0 0 5px;font-size:25px}.reveal p{margin:0 0 18px;color:#c9c0df;font-size:13px}.reveal .btn{min-width:130px}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}@keyframes flip{0%{transform:rotateY(90deg) scale(.85)}100%{transform:rotateY(0) scale(1)}}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff1d6;color:#35203a;padding:10px 16px;border-radius:20px;font-size:12px;font-weight:800;display:none;z-index:20}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.ticket-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:520px){.app{padding:14px 11px 35px}.top{align-items:flex-start}.brand h1{font-size:17px}.hero{padding:16px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.ticket-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.board{padding:11px}.side{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.hero-mark{font-size:34px}}
+
+/* Tablet-first touch usability */
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+button, summary { touch-action: manipulation; }
+.ticket {
+  min-height: 76px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.btn { min-height: 44px; }
+.ticket:focus-visible, .btn:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #ffe0a8;
+  outline-offset: 3px;
+}
+@media (min-width: 700px) and (max-width: 1100px) {
+  .app { max-width: 1100px; padding: 20px 18px 34px; }
+  .layout { grid-template-columns: minmax(0, 1fr) 270px; gap: 13px; }
+  .board { padding: 15px; }
+  .ticket-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+  .ticket { min-height: 88px; aspect-ratio: auto; border-radius: 9px; }
+  .ticket .tlabel { font-size: 17px; }
+  .ticket .tnum { font-size: 11px; }
+  .stat { padding: 14px 16px; }
+  .stat strong { font-size: 28px; }
+  .sidecard { padding: 15px; }
+}
+@media (min-width: 700px) and (max-width: 1100px) and (orientation: portrait) {
+  .layout { grid-template-columns: 1fr; }
+  .ticket-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .side { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1101px) {
+  .ticket { min-height: 88px; }
+}
+@media (max-width: 699px) {
+  .ticket { min-height: 64px; }
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">くじ</div><div><h1>KUJI DRAW</h1><small>ICHIBAN KUJI STYLE</small></div></div>
+    <div class="top-actions"><button class="btn ghost" id="exportBtn">기록 내보내기</button><button class="btn primary" id="resetBtn">초기화</button></div>
+  </header>
+  <section class="hero"><div><div class="eyebrow">LET'S DRAW!</div><h2>오늘의 쿠지에 도전하세요</h2><p>티켓을 선택하면 당첨 결과가 공개됩니다.</p></div><div class="hero-mark">✦</div></section>
+  <section class="stats">
+    <div class="stat"><span>남은 티켓</span><strong id="remaining">0<em>장</em></strong></div>
+    <div class="stat"><span>뽑은 티켓</span><strong id="drawn">0<em>장</em></strong></div>
+    <div class="stat"><span>남은 경품</span><strong id="prizesLeft">0<em>개</em></strong></div>
+  </section>
+  <main class="layout">
+    <section class="board">
+      <div class="section-head"><h3>쿠지 티켓</h3><small id="boardHint">원하는 티켓을 터치하세요</small></div>
+      <div class="ticket-grid" id="ticketGrid"></div>
+      <details class="setup" id="setup">
+        <summary><span>⚙ 쿠지 설정 / 경품 수량 편집</span><span>＋</span></summary>
+        <div class="setup-body">
+          <p class="muted">각 등급의 이름과 수량을 입력한 뒤 새 쿠지로 시작하세요. 입력한 수량만큼 티켓이 무작위로 배정됩니다.</p>
+          <div id="prizeEditors"></div>
+          <button class="btn ghost" id="addPrize">＋ 등급 추가</button>
+          <div class="fields" style="margin-top:12px">
+            <div class="field"><label for="lastPrize">라스트원상 이름 (선택)</label><input id="lastPrize" placeholder="예: 라스트원상"></div>
+            <div class="field"><label for="lastEnabled">라스트원상 사용</label><select id="lastEnabled" style="width:100%;background:#151128;color:white;border:1px solid #554875;border-radius:8px;padding:9px"><option value="yes">사용</option><option value="no">사용 안 함</option></select></div>
+            <div class="field"><label for="ticketCount">티켓 총수</label><input id="ticketCount" disabled value="자동 계산"></div>
+          </div>
+          <div class="setup-actions"><button class="btn primary" id="newGame">설정 저장 후 새 쿠지 시작</button><button class="btn ghost" id="closeSetup">닫기</button></div>
+        </div>
+      </details>
+    </section>
+    <aside class="side">
+      <section class="sidecard"><h3>경품 현황</h3><div class="prize-list" id="prizeList"></div></section>
+      <section class="sidecard"><h3>최근 추첨 결과</h3><div class="history" id="history"><p class="muted">아직 뽑은 티켓이 없습니다.</p></div></section>
+    </aside>
+  </main>
+  <p class="muted" style="text-align:center;margin-top:18px">개인용 쿠지 시뮬레이터 · 진행 상황은 현재 브라우저에 자동 저장됩니다.</p>
+</div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="reveal"><div class="eyebrow">CONGRATULATIONS!</div><div class="reveal-card"><strong id="revealRank">A</strong></div><h2 id="revealName">A상 당첨!</h2><p id="revealDesc">축하합니다.</p><button class="btn primary" id="revealClose">확인</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='kuji-draw-state-v1';
+const defaultPrizes=[{name:'A상',count:1},{name:'B상',count:2},{name:'C상',count:3},{name:'D상',count:4},{name:'E상',count:5},{name:'F상',count:8}];
+let state=null, editorRows=[];
+const $=id=>document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function makeGame(prizes,lastName,lastEnabled){
+  const tickets=[]; prizes.forEach(p=>{for(let i=0;i<p.count;i++)tickets.push({prize:p.name,drawn:false})});
+  shuffle(tickets);
+  state={prizes:prizes.map(p=>({...p,remaining:p.count})),tickets,history:[],lastName:lastName||'라스트원상',lastEnabled,created:Date.now()};
+  save();render();
+}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){state=JSON.parse(raw);if(!state.tickets||!state.prizes)throw 0;return}}catch(e){}makeGame(defaultPrizes,'라스트원상',true)}
+function render(){
+  const total=state.tickets.length, done=state.tickets.filter(t=>t.drawn).length, left=total-done;
+  $('remaining').innerHTML=left+'<em>장</em>';$('drawn').innerHTML=done+'<em>장</em>';
+  $('prizesLeft').innerHTML=state.prizes.reduce((n,p)=>n+p.remaining,0)+'<em>개</em>';
+  $('boardHint').textContent=left?`총 ${total}장 · ${done}장 추첨 완료`:'모든 티켓을 뽑았습니다';
+  const grid=$('ticketGrid');grid.innerHTML='';
+  state.tickets.forEach((t,i)=>{
+    const b=document.createElement('button');b.className='ticket'+(t.drawn?' drawn':'');b.disabled=t.drawn;
+    b.innerHTML=t.drawn?`<span class="tlabel">OPEN</span><span class="tnum">NO.${String(i+1).padStart(2,'0')}</span>`:`<span class="tlabel">一番くじ</span><span class="tnum">NO.${String(i+1).padStart(2,'0')}</span>`;
+    b.setAttribute('aria-label',`티켓 ${i+1}${t.drawn?' 이미 추첨함':' 뽑기'}`);b.addEventListener('click',()=>draw(i));grid.appendChild(b);
+  });
+  $('prizeList').innerHTML='';
+  state.prizes.forEach(p=>{const row=document.createElement('div');row.className='prize-row';row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">초기 ${p.count}개</div></div><div class="prize-count">${p.remaining} / ${p.count}</div>`;row.querySelector('.prize-name').textContent=p.name;$('prizeList').appendChild(row)});
+  if(state.lastEnabled){const row=document.createElement('div');row.className='prize-row';row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">마지막 티켓 전용</div></div><div class="prize-count">1</div>`;row.querySelector('.prize-name').textContent=state.lastName;$('prizeList').appendChild(row)}
+  $('history').innerHTML=state.history.length?state.history.slice().reverse().slice(0,20).map(h=>`<div class="history-row"><span>NO.${String(h.no).padStart(2,'0')}</span><span>${escapeHtml(h.prize)}</span></div>`).join(''):'<p class="muted">아직 뽑은 티켓이 없습니다.</p>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function draw(i){
+  const t=state.tickets[i];if(!t||t.drawn)return;
+  const remainingBefore=state.tickets.filter(x=>!x.drawn).length;
+  let prize=t.prize;
+  if(state.lastEnabled&&remainingBefore===1)prize=state.lastName;
+  t.drawn=true;
+  const p=state.prizes.find(x=>x.name===t.prize);if(p&&p.remaining>0)p.remaining--;
+  state.history.push({no:i+1,prize,time:new Date().toISOString()});save();render();
+  $('revealRank').textContent=prize.replace(/상$/,'').slice(0,3);
+  $('revealName').textContent=prize+' 당첨!';
+  $('revealDesc').textContent=state.lastEnabled&&remainingBefore===1?'마지막 티켓! 라스트원상입니다.':'축하합니다! 당첨 결과가 확정되었습니다.';
+  $('overlay').classList.add('show');
+}
+function showToast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function renderEditors(rows=defaultPrizes){editorRows=rows.map(x=>({...x}));$('prizeEditors').innerHTML='';editorRows.forEach((p,i)=>addEditor(p,i))}
+function addEditor(p={name:'새 등급',count:1},i=editorRows.length){
+  const row=document.createElement('div');row.className='prize-editor';row.innerHTML='<input aria-label="등급 이름"><input aria-label="수량" type="number" min="0" step="1"><button class="remove" title="삭제">×</button>';
+  row.children[0].value=p.name;row.children[1].value=p.count;
+  row.children[0].addEventListener('input',e=>{editorRows[i].name=e.target.value});
+  row.children[1].addEventListener('input',e=>{editorRows[i].count=Math.max(0,parseInt(e.target.value||'0',10));updateTotal()});
+  row.querySelector('button').addEventListener('click',()=>{editorRows.splice(i,1);renderEditors(editorRows);updateTotal()});
+  $('prizeEditors').appendChild(row);updateTotal();
+}
+function updateTotal(){$('ticketCount').value=editorRows.reduce((n,p)=>n+(Number(p.count)||0),0)+'장'}
+$('addPrize').onclick=()=>{editorRows.push({name:'새 등급',count:1});renderEditors(editorRows)};
+$('newGame').onclick=()=>{
+  const clean=editorRows.map(p=>({name:String(p.name).trim(),count:Math.max(0,Math.floor(Number(p.count)||0))})).filter(p=>p.name&&p.count>0);
+  if(!clean.length){showToast('경품 등급과 수량을 하나 이상 입력하세요.');return}
+  if(new Set(clean.map(p=>p.name)).size!==clean.length){showToast('등급 이름이 중복되지 않게 입력하세요.');return}
+  if(!confirm('새 쿠지를 시작하면 현재 추첨 진행 상황이 초기화됩니다. 계속할까요?'))return;
+  makeGame(clean,$('lastPrize').value.trim()||'라스트원상',$('lastEnabled').value==='yes');$('setup').open=false;showToast('새 쿠지가 준비되었습니다.');
+};
+$('closeSetup').onclick=()=>$('setup').open=false;
+$('resetBtn').onclick=()=>{if(confirm('현재 추첨 기록과 진행 상황을 모두 초기화할까요?')){makeGame(state.prizes.map(p=>({name:p.name,count:p.count})),'라스트원상',state.lastEnabled);showToast('쿠지가 초기화되었습니다.')}};
+$('revealClose').onclick=()=>$('overlay').classList.remove('show');
+$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')});
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kuji-draw-history.json';a.click();URL.revokeObjectURL(a.href);showToast('추첨 기록을 저장했습니다.')};
+load();renderEditors(defaultPrizes);$('lastPrize').value='라스트원상';$('lastEnabled').value='yes';
+</script>
+</body>
+</html>
