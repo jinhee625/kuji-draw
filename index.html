@@ -45,7 +45,6 @@ button{cursor:pointer}
 .btn.yellow{background:linear-gradient(135deg,#ffe269,#f0b81f);border:0;color:#2e2104;box-shadow:0 6px 18px #f0b81f44}
 .btn.ghost{background:#18204d}
 
-/* 영상 상단 상태 바 */
 .kiosk-bar{
   display:flex;
   align-items:center;
@@ -59,15 +58,8 @@ button{cursor:pointer}
   margin-bottom:14px;
   flex-wrap:wrap;
 }
-.kiosk-status{
-  font-size:clamp(14px,2.2vw,17px);
-  font-weight:800;
-  letter-spacing:.2px;
-}
-.kiosk-status em{
-  font-style:normal;
-  color:#ffe269;
-}
+.kiosk-status{font-size:clamp(14px,2.2vw,17px);font-weight:800;letter-spacing:.2px}
+.kiosk-status em{font-style:normal;color:#ffe269}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .stat{background:#171f4c;border:1px solid #3c4a91;border-radius:12px;padding:11px 14px}
@@ -82,7 +74,6 @@ button{cursor:pointer}
 .section-head h3{margin:0;font-size:15px}
 .section-head small{color:#a8b2de;font-size:11px}
 
-/* 영상 스타일 티켓 그리드 (선택 전 주황 / 선택됨 초록+체크 / 뽑힘 어두운 회색+등급) */
 .ticket-grid{
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));
@@ -128,12 +119,8 @@ button{cursor:pointer}
   opacity:.85;
   margin-top:1px;
 }
-.ticket:hover:not(:disabled){
-  transform:translateY(-2px) scale(1.03);
-  filter:brightness(1.08);
-}
+.ticket:hover:not(:disabled){transform:translateY(-2px) scale(1.03);filter:brightness(1.08)}
 
-/* 선택됨 상태 */
 .ticket.selected{
   border:3px solid #4ee080;
   box-shadow:0 0 0 2px #0b102e, 0 0 18px rgba(78,224,128,.75);
@@ -157,7 +144,6 @@ button{cursor:pointer}
   box-shadow:0 2px 6px rgba(0,0,0,.35);
 }
 
-/* 이미 뽑은 티켓 상태 */
 .ticket.drawn{
   background:linear-gradient(145deg,#33395a,#232742);
   border-color:#4f567d;
@@ -166,25 +152,11 @@ button{cursor:pointer}
   cursor:default;
 }
 .ticket.drawn::before{display:none}
-.ticket.drawn .tlabel{
-  font-size:clamp(11px,1.4vw,14px);
-  text-shadow:none;
-  color:#d7dcf5;
-}
+.ticket.drawn .tlabel{font-size:clamp(11px,1.4vw,14px);text-shadow:none;color:#d7dcf5}
 .ticket.drawn .tnum{color:#8c95bd}
 
-/* 하단 선택 완료 바 */
-.confirm-bar{
-  margin-top:14px;
-  display:flex;
-  justify-content:center;
-}
-.confirm-bar .btn{
-  min-width:220px;
-  min-height:48px;
-  font-size:15px;
-  border-radius:999px;
-}
+.confirm-bar{margin-top:14px;display:flex;justify-content:center}
+.confirm-bar .btn{min-width:220px;min-height:48px;font-size:15px;border-radius:999px}
 
 .side{display:grid;gap:12px}
 .sidecard{padding:15px}
@@ -211,7 +183,7 @@ button{cursor:pointer}
 .remove{border:1px solid #754a61;background:#3a2234;color:#ffc1b3;border-radius:8px}
 .setup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
-/* ================= 쿠폰 오픈 모달 (영상 스타일) ================= */
+/* ================= 쿠폰 오픈 모달 & 두구두구 연출 ================= */
 .overlay{
   position:fixed;
   inset:0;
@@ -221,26 +193,73 @@ button{cursor:pointer}
   padding:20px;
   z-index:20;
   backdrop-filter:blur(6px);
+  overflow:hidden;
 }
 .overlay.show{display:grid}
 
+.sunburst{
+  position:absolute;
+  width:150vmax;
+  height:150vmax;
+  background:repeating-conic-gradient(
+    from 0deg,
+    rgba(255,226,105,.18) 0deg 12deg,
+    rgba(255,226,105,0) 12deg 24deg
+  );
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s ease;
+  animation:spin 7s linear infinite;
+}
+.overlay.suspense .sunburst,
+.overlay.celebrating .sunburst{
+  opacity:1;
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.flash{
+  position:absolute;
+  inset:0;
+  background:#fffbe0;
+  opacity:0;
+  pointer-events:none;
+  z-index:25;
+}
+.flash.boom{
+  animation:flashBoom .55s ease-out;
+}
+@keyframes flashBoom{
+  0%{opacity:.95}
+  100%{opacity:0}
+}
+
 .open-stage{
+  position:relative;
+  z-index:5;
   width:min(560px,100%);
   text-align:center;
 }
-.open-title{
-  font-size:clamp(22px,4.5vw,30px);
+.open-title{font-size:clamp(22px,4.5vw,30px);font-weight:900;margin:0 0 8px}
+.open-sub{font-size:clamp(13px,2.4vw,15px);color:#dce3ff;margin:0 0 24px;line-height:1.5}
+
+.drum-text{
+  display:none;
+  margin:0 auto 14px;
+  font-size:clamp(24px,5vw,34px);
   font-weight:900;
-  margin:0 0 8px;
+  color:#ffe269;
+  letter-spacing:4px;
+  text-shadow:0 0 18px rgba(255,226,105,.75), 0 4px 0 #573300;
+  animation:pulseDrum .24s ease-in-out infinite alternate;
 }
-.open-sub{
-  font-size:clamp(13px,2.4vw,15px);
-  color:#dce3ff;
-  margin:0 0 26px;
-  line-height:1.5;
+.overlay.suspense .drum-text{display:block}
+@keyframes pulseDrum{
+  from{transform:scale(.95)}
+  to{transform:scale(1.08)}
 }
 
-/* 가로형 쿠폰 본체 */
 .coupon-wrap{
   position:relative;
   width:100%;
@@ -258,7 +277,19 @@ button{cursor:pointer}
   touch-action:none;
 }
 
-/* 아래쪽 당첨 결과 카드 (빛나는 황금/초록 느낌) */
+.coupon-wrap.shaking{
+  animation:drumShake .11s linear infinite;
+  box-shadow:0 0 38px rgba(255,226,105,.85), 0 22px 60px rgba(0,0,0,.6);
+  border-color:#fff1a8;
+}
+@keyframes drumShake{
+  0%{transform:translate(0,0) rotate(0deg) scale(1.02)}
+  25%{transform:translate(-5px,3px) rotate(-1.6deg) scale(1.03)}
+  50%{transform:translate(5px,-3px) rotate(1.6deg) scale(1.02)}
+  75%{transform:translate(-4px,-2px) rotate(-1.1deg) scale(1.03)}
+  100%{transform:translate(4px,2px) rotate(1.1deg) scale(1.02)}
+}
+
 .coupon-result{
   position:absolute;
   inset:0;
@@ -267,8 +298,7 @@ button{cursor:pointer}
   align-items:center;
   justify-content:center;
   gap:6px;
-  background:
-    radial-gradient(circle at 50% 50%, #fff4b8 0%, #f5c942 42%, #2fa85e 100%);
+  background:radial-gradient(circle at 50% 50%, #fff4b8 0%, #f5c942 42%, #2fa85e 100%);
   color:#1a1506;
   padding:16px;
 }
@@ -286,7 +316,21 @@ button{cursor:pointer}
   border-radius:999px;
 }
 
-/* 위쪽 주황색 덮개 (가운데에서 오른쪽으로 드래그) */
+.suspense-blind{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 50% 50%, #3a2d7c, #171238);
+  color:#ffe269;
+  font-size:clamp(68px,14vw,96px);
+  font-weight:900;
+  text-shadow:0 0 28px rgba(255,226,105,.7);
+  z-index:2;
+}
+.overlay.suspense .suspense-blind{display:flex}
+
 .coupon-cover{
   position:absolute;
   inset:0;
@@ -300,6 +344,7 @@ button{cursor:pointer}
   clip-path:inset(0 0 0 var(--cut, 0%));
   transition:clip-path .28s ease;
   pointer-events:none;
+  z-index:3;
 }
 .coupon-cover.dragging{transition:none}
 .coupon-cover::before{
@@ -317,19 +362,9 @@ button{cursor:pointer}
   border:2px solid #161d4a;
   box-shadow:0 6px 16px rgba(0,0,0,.22);
 }
-.cover-center-box .c-logo{
-  font-size:13px;
-  font-weight:900;
-  color:#e85b1e;
-  letter-spacing:1px;
-}
-.cover-center-box .c-main{
-  font-size:clamp(18px,3.8vw,24px);
-  font-weight:900;
-  margin-top:2px;
-}
+.cover-center-box .c-logo{font-size:13px;font-weight:900;color:#e85b1e;letter-spacing:1px}
+.cover-center-box .c-main{font-size:clamp(18px,3.8vw,24px);font-weight:900;margin-top:2px}
 
-/* 쿠폰 가운데 왼쪽에 떠 있는 초록색 드래그 화살표 */
 .drag-arrow{
   position:absolute;
   top:50%;
@@ -351,74 +386,46 @@ button{cursor:pointer}
   touch-action:none;
   animation:nudge 1.4s ease-in-out infinite;
 }
-.drag-arrow.dragging{
-  cursor:grabbing;
-  animation:none;
-}
-.drag-arrow.hidden{
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .2s ease;
-}
+.drag-arrow.dragging{cursor:grabbing;animation:none}
+.drag-arrow.hidden{opacity:0;pointer-events:none;transition:opacity .2s ease}
 @keyframes nudge{
   0%,100%{transform:translateY(-50%) translateX(0)}
   50%{transform:translateY(-50%) translateX(8px)}
 }
 
-.open-count{
-  margin:18px 0 14px;
-  font-size:17px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-.open-actions{
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.open-actions .btn{
-  min-width:140px;
-  border-radius:999px;
-  min-height:48px;
-  font-size:15px;
-}
+.open-count{margin:18px 0 14px;font-size:17px;font-weight:900;letter-spacing:1px}
+.open-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.open-actions .btn{min-width:140px;border-radius:999px;min-height:48px;font-size:15px}
 
-/* 축하 화면 */
 .celebrate{
   display:none;
   flex-direction:column;
   align-items:center;
   gap:14px;
-  animation:pop .35s ease;
+  animation:popBoom .42s cubic-bezier(.22,1,.36,1);
 }
 .celebrate.show{display:flex}
 .open-main.hide{display:none}
 .cel-badge{
-  width:130px;
-  height:130px;
+  width:136px;
+  height:136px;
   border-radius:50%;
   background:radial-gradient(circle at 35% 30%,#fff6c9,#f3c336 65%,#c98d0b 100%);
   border:5px solid #fff;
   display:grid;
   place-items:center;
   color:#2b1e02;
-  font-size:48px;
+  font-size:50px;
   font-weight:900;
-  box-shadow:0 0 40px rgba(255,220,90,.65);
+  box-shadow:0 0 46px rgba(255,220,90,.85);
 }
-.cel-title{
-  font-size:clamp(26px,5vw,34px);
-  font-weight:900;
-  margin:0;
+.cel-title{font-size:clamp(26px,5vw,34px);font-weight:900;margin:0}
+.cel-prize{font-size:clamp(18px,3.8vw,24px);font-weight:800;color:#ffe269;margin:0}
+@keyframes popBoom{
+  0%{opacity:0;transform:scale(.55)}
+  65%{opacity:1;transform:scale(1.08)}
+  100%{opacity:1;transform:scale(1)}
 }
-.cel-prize{
-  font-size:clamp(18px,3.8vw,24px);
-  font-weight:800;
-  color:#ffe269;
-  margin:0;
-}
-@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
 
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff1d6;color:#221833;padding:10px 16px;border-radius:20px;font-size:12px;font-weight:800;display:none;z-index:30}
 
@@ -499,16 +506,23 @@ button{cursor:pointer}
 
 <!-- 쿠폰 오픈 오버레이 -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sunburst"></div>
+  <div class="flash" id="flash"></div>
+
   <div class="open-stage">
     <div class="open-main" id="openMain">
-      <h2 class="open-title">쿠폰을 오픈합니다.</h2>
-      <p class="open-sub">화살표 부분을 오른쪽으로 밀거나<br>'쿠폰 오픈' 버튼을 눌러주세요.</p>
+      <h2 class="open-title" id="openTitle">쿠폰을 오픈합니다.</h2>
+      <p class="open-sub" id="openSub">화살표 부분을 오른쪽으로 밀거나<br>'쿠폰 오픈' 버튼을 눌러주세요.</p>
+
+      <div class="drum-text" id="drumText">두구두구두구...!</div>
 
       <div class="coupon-wrap" id="couponWrap">
         <div class="coupon-result">
           <div class="res-rank" id="resRank">A</div>
           <div class="res-name" id="resName">A상 당첨!</div>
         </div>
+
+        <div class="suspense-blind">?</div>
 
         <div class="coupon-cover" id="couponCover">
           <div class="cover-center-box">
@@ -521,11 +535,11 @@ button{cursor:pointer}
       </div>
 
       <div class="open-count">1 / 1</div>
-      <div class="open-actions">
+      <div class="open-actions" id="openActions">
         <button class="btn yellow" id="manualOpenBtn">쿠폰 오픈</button>
         <button class="btn green" id="autoOpenBtn">자동 오픈</button>
       </div>
-      <div style="margin-top:12px">
+      <div style="margin-top:12px" id="cancelWrap">
         <button class="btn ghost" id="cancelOpenBtn">다시 고르기</button>
       </div>
     </div>
@@ -556,7 +570,7 @@ let state=null;
 let editorRows=[];
 let selectedIndex=null;
 let pendingIndex=null, pendingPrize=null, pendingIsLast=false;
-let isRevealed=false;
+let isRevealed=false, isSuspending=false;
 let isDragging=false, dragStartX=0, currentX=0, maxX=0;
 
 const $=id=>document.getElementById(id);
@@ -692,16 +706,24 @@ function openCouponModal(i){
   pendingPrize=prize;
   pendingIsLast=isLast;
   isRevealed=false;
+  isSuspending=false;
   currentX=0;
 
+  $('openTitle').textContent='쿠폰을 오픈합니다.';
+  $('openSub').innerHTML='화살표 부분을 오른쪽으로 밀거나<br>\'쿠폰 오픈\' 버튼을 눌러주세요.';
   $('coverTicketNo').textContent=`NO.${String(i+1).padStart(2,'0')}`;
   $('resRank').textContent=rank;
   $('resName').textContent=prize+' 당첨!';
   $('celBadge').textContent=rank;
   $('celPrize').textContent=isLast?`${prize} (라스트원상)`:`${prize} 당첨`;
 
+  $('overlay').classList.remove('suspense','celebrating');
+  $('couponWrap').classList.remove('shaking');
+  $('flash').classList.remove('boom');
   $('openMain').classList.remove('hide');
   $('celebrate').classList.remove('show');
+  $('openActions').style.visibility='visible';
+  $('cancelWrap').style.visibility='visible';
   $('dragArrow').classList.remove('hidden','dragging');
   $('dragArrow').style.left='10px';
   $('couponCover').classList.remove('dragging');
@@ -710,12 +732,38 @@ function openCouponModal(i){
   $('overlay').classList.add('show');
 }
 
-function completeOpen(){
+function startSuspenseReveal(){
+  if(isRevealed||isSuspending||pendingIndex===null) return;
+  const t=state.tickets[pendingIndex];
+  if(!t||t.drawn) return;
+
+  isSuspending=true;
+  updateCover(100);
+  $('dragArrow').classList.add('hidden');
+  $('openActions').style.visibility='hidden';
+  $('cancelWrap').style.visibility='hidden';
+  $('openTitle').textContent='결과 확인 중...';
+  $('openSub').textContent='과연 어떤 상품이 나올까요?';
+
+  $('overlay').classList.add('suspense');
+  $('couponWrap').classList.add('shaking');
+
+  if(navigator.vibrate){
+    navigator.vibrate([40,50,40,50,40,50,60,40,80]);
+  }
+
+  setTimeout(()=>{
+    finalizeReveal();
+  },1450);
+}
+
+function finalizeReveal(){
   if(isRevealed||pendingIndex===null) return;
   const t=state.tickets[pendingIndex];
   if(!t||t.drawn) return;
 
   isRevealed=true;
+  isSuspending=false;
   t.drawn=true;
   t.revealedPrize=pendingPrize;
 
@@ -727,22 +775,29 @@ function completeOpen(){
   save();
   render();
 
-  updateCover(100);
-  $('dragArrow').classList.add('hidden');
+  $('overlay').classList.remove('suspense');
+  $('overlay').classList.add('celebrating');
+  $('couponWrap').classList.remove('shaking');
 
-  setTimeout(()=>{
-    $('openMain').classList.add('hide');
-    $('celebrate').classList.add('show');
-  },420);
+  const flash=$('flash');
+  flash.classList.remove('boom');
+  void flash.offsetWidth;
+  flash.classList.add('boom');
+
+  if(navigator.vibrate){
+    navigator.vibrate([120]);
+  }
+
+  $('openMain').classList.add('hide');
+  $('celebrate').classList.add('show');
 }
 
-// 가운데 초록 화살표 드래그 (영상과 동일한 직접 드래그 방식)
 const arrow=$('dragArrow');
 const wrap=$('couponWrap');
 const cover=$('couponCover');
 
 arrow.addEventListener('pointerdown',e=>{
-  if(isRevealed) return;
+  if(isRevealed||isSuspending) return;
   isDragging=true;
   maxX=Math.max(1, wrap.clientWidth - arrow.offsetWidth - 20);
   dragStartX=e.clientX - currentX;
@@ -752,7 +807,7 @@ arrow.addEventListener('pointerdown',e=>{
 });
 
 arrow.addEventListener('pointermove',e=>{
-  if(!isDragging||isRevealed) return;
+  if(!isDragging||isRevealed||isSuspending) return;
   currentX=Math.max(0,Math.min(maxX, e.clientX - dragStartX));
   arrow.style.left=(10 + currentX)+'px';
   updateCover((currentX/maxX)*100);
@@ -767,7 +822,7 @@ function endDrag(e){
     arrow.releasePointerCapture(e.pointerId);
   }
   if((currentX/(maxX||1))*100 >= 55){
-    completeOpen();
+    startSuspenseReveal();
   }else{
     currentX=0;
     arrow.style.left='10px';
@@ -780,19 +835,19 @@ arrow.addEventListener('pointercancel',endDrag);
 arrow.addEventListener('keydown',e=>{
   if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){
     e.preventDefault();
-    completeOpen();
+    startSuspenseReveal();
   }
 });
 
-$('manualOpenBtn').onclick=completeOpen;
-$('autoOpenBtn').onclick=completeOpen;
+$('manualOpenBtn').onclick=startSuspenseReveal;
+$('autoOpenBtn').onclick=startSuspenseReveal;
 $('cancelOpenBtn').onclick=()=>{
-  if(isRevealed) return;
-  $('overlay').classList.remove('show');
+  if(isRevealed||isSuspending) return;
+  $('overlay').classList.remove('show','suspense','celebrating');
   pendingIndex=null;
 };
 $('doneBtn').onclick=()=>{
-  $('overlay').classList.remove('show');
+  $('overlay').classList.remove('show','suspense','celebrating');
   pendingIndex=null;
 };
 
