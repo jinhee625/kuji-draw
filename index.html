@@ -261,8 +261,21 @@ button{cursor:pointer}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .field label{display:block;color:var(--ink-soft);font-size:11px;font-family:"Noto Sans KR",sans-serif;font-weight:700;margin:0 0 4px}
 .field input,.field select{width:100%;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px;min-height:42px;font-family:"Noto Sans KR",sans-serif}
-.prize-editor{display:grid;grid-template-columns:1fr 82px 36px;gap:6px;margin:7px 0}
-.prize-editor input{min-width:0;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px;min-height:42px;font-family:"Noto Sans KR",sans-serif}
+
+/* 설정 편집기: 등급 이름 | 경품 내용 | 수량 | 삭제 */
+.editor-header{
+  display:grid;
+  grid-template-columns:96px 1fr 78px 36px;
+  gap:6px;
+  font-size:11px;
+  color:var(--ink-soft);
+  font-family:"Noto Sans KR",sans-serif;
+  font-weight:700;
+  margin-bottom:4px;
+  padding:0 2px;
+}
+.prize-editor{display:grid;grid-template-columns:96px 1fr 78px 36px;gap:6px;margin:7px 0}
+.prize-editor input{min-width:0;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px;min-height:42px;font-family:"Noto Sans KR",sans-serif;font-size:13px}
 .remove{border:2px solid var(--ink);background:#ffd4e4;color:var(--ink);border-radius:10px;font-weight:900}
 .setup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
@@ -385,11 +398,14 @@ button{cursor:pointer}
   .side{grid-template-columns:1fr 1fr}
   .ticket-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
-@media(max-width:520px){
+@media(max-width:560px){
   .app{padding:12px 10px 36px}
   .ticket-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .side{grid-template-columns:1fr}
   .fields{grid-template-columns:1fr 1fr}
+  .editor-header{display:none}
+  .prize-editor{grid-template-columns:1fr 78px 36px;padding:8px;border:2px dashed #e2bfd5;border-radius:12px;background:#fffafd}
+  .prize-editor input.ed-desc{grid-column:1 / -1;order:4}
 }
 </style>
 </head>
@@ -429,9 +445,15 @@ button{cursor:pointer}
       </div>
 
       <details class="setup" id="setup">
-        <summary><span>⚙ 쿠지 설정 / 경품 수량 편집</span><span>＋</span></summary>
+        <summary><span>⚙ 쿠지 설정 / 경품 &amp; 수량 편집</span><span>＋</span></summary>
         <div class="setup-body">
-          <p class="muted">각 등급의 이름과 수량을 입력한 뒤 새 쿠지로 시작하세요.</p>
+          <p class="muted">각 등급의 이름, 경품 내용, 수량을 입력한 뒤 새 쿠지로 시작하세요.</p>
+          <div class="editor-header">
+            <span>등급 이름</span>
+            <span>경품 내용</span>
+            <span>수량</span>
+            <span></span>
+          </div>
           <div id="prizeEditors"></div>
           <button class="btn ghost" id="addPrize">＋ 등급 추가</button>
           <div class="fields" style="margin-top:12px">
@@ -513,11 +535,11 @@ button{cursor:pointer}
 <script>
 const KEY='kuji-draw-state-special-v2';
 const defaultPrizes=[
-  {name:'A상',count:1},
-  {name:'B상',count:3},
-  {name:'C상',count:3},
-  {name:'D상',count:4},
-  {name:'E상',count:9}
+  {name:'A상',count:1,desc:'호캉스'},
+  {name:'B상',count:3,desc:'신발 / 카드지갑 / 전동면도기'},
+  {name:'C상',count:3,desc:'잠옷 / 장갑 / 텀블러'},
+  {name:'D상',count:4,desc:'립밤 / 커피 사주기 쿠폰 / 밥 사주기 쿠폰 / 간식 사주기 쿠폰'},
+  {name:'E상',count:9,desc:'꽝 7개 / 존댓말 쓰기 쿠폰 / 무조건 YES 쿠폰'}
 ];
 const prizeMeta={
   'A상':'호캉스',
@@ -573,7 +595,12 @@ function makeGame(prizes,lastName,lastEnabled){
   shuffle(tickets);
   selectedIndex=null;
   state={
-    prizes:prizes.map(p=>({...p,remaining:p.count})),
+    prizes:prizes.map(p=>({
+      name:p.name,
+      count:p.count,
+      desc:p.desc !== undefined ? String(p.desc) : (prizeMeta[p.name]||''),
+      remaining:p.count
+    })),
     tickets,
     history:[],
     lastName:lastName||'라스트원상',
@@ -590,6 +617,9 @@ function load(){
     if(raw){
       state=JSON.parse(raw);
       if(!state.tickets||!state.prizes) throw 0;
+      state.prizes.forEach(p=>{
+        if(p.desc === undefined) p.desc = prizeMeta[p.name]||'';
+      });
       return;
     }
   }catch(e){}
@@ -641,7 +671,7 @@ function render(){
     const row=document.createElement('div');
     row.className='prize-row';
     row.dataset.rank=getRankKey(p.name);
-    const desc=prizeMeta[p.name]||`초기 ${p.count}개`;
+    const desc=(p.desc && p.desc.trim()) ? p.desc.trim() : (prizeMeta[p.name]||`초기 ${p.count}개`);
     row.innerHTML=`
       <div class="prize-left">
         <div class="prize-top">
@@ -853,29 +883,39 @@ function showToast(msg){
 }
 
 function renderEditors(rows=defaultPrizes){
-  editorRows=rows.map(x=>({...x}));
+  editorRows=rows.map(x=>({
+    name:x.name,
+    count:x.count,
+    desc:x.desc !== undefined ? x.desc : (prizeMeta[x.name]||'')
+  }));
   $('prizeEditors').innerHTML='';
   editorRows.forEach((p,i)=>addEditor(p,i));
+  updateTotal();
 }
-function addEditor(p={name:'새 등급',count:1},i=editorRows.length){
+function addEditor(p={name:'새 등급',desc:'',count:1},i=editorRows.length){
   const row=document.createElement('div');
   row.className='prize-editor';
-  row.innerHTML='<input aria-label="등급 이름"><input aria-label="수량" type="number" min="0" step="1"><button class="remove" title="삭제">×</button>';
+  row.innerHTML='<input aria-label="등급 이름" placeholder="예: A상"><input class="ed-desc" aria-label="경품 내용" placeholder="경품 내용을 입력하세요"><input aria-label="수량" type="number" min="0" step="1"><button class="remove" title="삭제">×</button>';
   row.children[0].value=p.name;
-  row.children[1].value=p.count;
+  row.children[1].value=p.desc||'';
+  row.children[2].value=p.count;
   row.children[0].addEventListener('input',e=>{editorRows[i].name=e.target.value});
-  row.children[1].addEventListener('input',e=>{editorRows[i].count=Math.max(0,parseInt(e.target.value||'0',10));updateTotal()});
+  row.children[1].addEventListener('input',e=>{editorRows[i].desc=e.target.value});
+  row.children[2].addEventListener('input',e=>{editorRows[i].count=Math.max(0,parseInt(e.target.value||'0',10));updateTotal()});
   row.querySelector('button').addEventListener('click',()=>{editorRows.splice(i,1);renderEditors(editorRows);updateTotal()});
   $('prizeEditors').appendChild(row);
-  updateTotal();
 }
 function updateTotal(){
   $('ticketCount').value=editorRows.reduce((n,p)=>n+(Number(p.count)||0),0)+'장';
 }
 
-$('addPrize').onclick=()=>{editorRows.push({name:'새 등급',count:1});renderEditors(editorRows)};
+$('addPrize').onclick=()=>{editorRows.push({name:'새 등급',desc:'',count:1});renderEditors(editorRows)};
 $('newGame').onclick=()=>{
-  const clean=editorRows.map(p=>({name:String(p.name).trim(),count:Math.max(0,Math.floor(Number(p.count)||0))})).filter(p=>p.name&&p.count>0);
+  const clean=editorRows.map(p=>({
+    name:String(p.name).trim(),
+    desc:String(p.desc||'').trim(),
+    count:Math.max(0,Math.floor(Number(p.count)||0))
+  })).filter(p=>p.name&&p.count>0);
   if(!clean.length){showToast('경품 등급과 수량을 하나 이상 입력하세요.');return}
   if(new Set(clean.map(p=>p.name)).size!==clean.length){showToast('등급 이름이 중복되지 않게 입력하세요.');return}
   if(!confirm('새 쿠지를 시작하면 현재 추첨 진행 상황이 초기화됩니다. 계속할까요?'))return;
@@ -886,7 +926,7 @@ $('newGame').onclick=()=>{
 $('closeSetup').onclick=()=>$('setup').open=false;
 $('resetBtn').onclick=()=>{
   if(confirm('현재 추첨 기록과 진행 상황을 모두 초기화할까요?')){
-    makeGame(state.prizes.map(p=>({name:p.name,count:p.count})),state.lastName,state.lastEnabled);
+    makeGame(state.prizes.map(p=>({name:p.name,desc:p.desc,count:p.count})),state.lastName,state.lastEnabled);
     showToast('쿠지가 초기화되었습니다.');
   }
 };
@@ -901,7 +941,7 @@ $('exportBtn').onclick=()=>{
 };
 
 load();
-renderEditors(state.prizes.map(p=>({name:p.name,count:p.count})));
+renderEditors(state.prizes.map(p=>({name:p.name,desc:p.desc,count:p.count})));
 $('lastPrize').value=state.lastName||'라스트원상';
 $('lastEnabled').value=state.lastEnabled?'yes':'no';
 render();
