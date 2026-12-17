@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffe7f3">
-<title>KUJI DRAW</title>
+<title>스페셜땡이쿠지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
@@ -52,11 +52,11 @@ button{cursor:pointer}
   box-shadow:0 4px 0 var(--ink);color:var(--ink);
 }
 .brand h1{
-  font-size:22px;letter-spacing:1px;margin:0;color:#ff6ea9;
+  font-size:24px;letter-spacing:.5px;margin:0;color:#ff6ea9;
   -webkit-text-stroke:1.1px var(--ink);
   text-shadow:0 2px 0 #fff, 0 3px 0 rgba(74,48,64,.22);
 }
-.brand small{display:block;color:var(--ink-soft);font-size:11px;font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:1px;margin-top:2px}
+.brand small{display:block;color:var(--ink-soft);font-size:11px;font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:.5px;margin-top:2px}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap}
 
 .btn{
@@ -96,7 +96,7 @@ button{cursor:pointer}
 .stat strong{font-size:24px;color:#f05c9f;display:block;margin-top:2px}
 .stat strong em{font-style:normal;font-size:13px;color:var(--ink);margin-left:3px}
 
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
 .board,.sidecard{
   background:#fff;border:3px solid var(--ink);border-radius:24px;
   box-shadow:var(--shadow);
@@ -106,7 +106,7 @@ button{cursor:pointer}
 .section-head h3{margin:0;font-size:18px}
 .section-head small{color:var(--ink-soft);font-size:12px;font-family:"Noto Sans KR",sans-serif;font-weight:600}
 
-/* ================= 당첨 전(둥근 노란 별) / 당첨 후(둥근 분홍 하트) 티켓 ================= */
+/* ================= 당첨 전(둥근 노란 별) / 뽑힌 후(흐릿한 둥근 노란 별) ================= */
 .ticket-grid{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
@@ -118,15 +118,13 @@ button{cursor:pointer}
   width:100%;max-width:116px;aspect-ratio:1/1;
   border:0;background:transparent;padding:0;
   position:relative;display:grid;place-items:center;
-  transition:transform .16s cubic-bezier(.22,1,.36,1), filter .15s;
+  transition:transform .16s cubic-bezier(.22,1,.36,1), filter .15s, opacity .2s;
   user-select:none;-webkit-user-select:none;
 }
 .ticket svg.shape-svg{
   width:100%;height:100%;overflow:visible;
   filter:drop-shadow(0 4px 0 rgba(74,48,64,.18));
 }
-.ticket .shape-fill{transition:fill .15s}
-.ticket .star-fill{fill:#ffe066}
 .ticket .star-round{
   fill:#ffe066;
   stroke:#ffe066;
@@ -144,22 +142,6 @@ button{cursor:pointer}
 }
 .ticket .star-shine{fill:rgba(255,255,255,.78)}
 
-.ticket .heart-round{
-  fill:#ffb3d1;
-  stroke:#ffb3d1;
-  stroke-width:4;
-  stroke-linejoin:round;
-  stroke-linecap:round;
-}
-.ticket .heart-outline{
-  fill:none;
-  stroke:var(--ink);
-  stroke-width:11;
-  stroke-linejoin:round;
-  stroke-linecap:round;
-}
-.ticket .heart-shine{fill:rgba(255,255,255,.8)}
-
 .ticket:hover:not(:disabled){transform:translateY(-4px) scale(1.07)}
 .ticket:active:not(:disabled){transform:scale(.96)}
 
@@ -173,8 +155,7 @@ button{cursor:pointer}
 
 /* 선택됨 상태 (민트 별 + 체크) */
 .ticket.selected{transform:scale(1.1);z-index:2}
-.ticket.selected .star-round,
-.ticket.selected .star-fill{fill:#9ee6cb;stroke:#9ee6cb}
+.ticket.selected .star-round{fill:#9ee6cb;stroke:#9ee6cb}
 .ticket.selected::after{
   content:"✓";position:absolute;top:2px;right:4px;
   width:24px;height:24px;border-radius:50%;
@@ -183,11 +164,18 @@ button{cursor:pointer}
   display:grid;place-items:center;box-shadow:0 2px 0 var(--ink);
 }
 
-/* 당첨 후 (둥근 분홍 하트 + 등급 표시) */
-.ticket.drawn{cursor:default;opacity:.92}
-.ticket.drawn .ticket-content{color:var(--ink);padding-top:5px}
+/* 선택 화면에서 뽑힌 티켓: 둥근 노란 별이 약간 흐릿하게 바뀜 */
+.ticket.drawn{
+  cursor:default;
+  opacity:.42;
+  filter:saturate(.45);
+}
+.ticket.drawn svg.shape-svg{
+  filter:none;
+}
+.ticket.drawn .ticket-content{color:var(--ink);padding-top:8px}
 .ticket.drawn .tlabel{font-size:14px;color:var(--ink);font-family:"Jua",sans-serif}
-.ticket.drawn .tnum{font-size:10px;font-family:"Noto Sans KR",sans-serif;opacity:.8}
+.ticket.drawn .tnum{font-size:10px;font-family:"Noto Sans KR",sans-serif;opacity:.85}
 
 .confirm-bar{margin-top:16px;display:flex;justify-content:center}
 .confirm-bar .btn{min-width:230px;min-height:50px;font-size:16px}
@@ -207,11 +195,18 @@ button{cursor:pointer}
 .prize-row[data-rank="D"]{background:#e9fbf2}
 .prize-row[data-rank="E"]{background:#fff5e3}
 
+.prize-left{min-width:0}
+.prize-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .prize-name{
   display:inline-block;padding:2px 9px;border-radius:999px;
   border:2px solid var(--ink);background:#fff;font-size:13px;color:var(--ink);
 }
-.prize-sub{font-size:11px;color:var(--ink-soft);font-family:"Noto Sans KR",sans-serif;font-weight:700;margin-top:3px}
+.prize-prob{
+  display:inline-block;padding:2px 7px;border-radius:999px;
+  background:var(--ink);color:#fff;font-size:11px;
+  font-family:"Noto Sans KR",sans-serif;font-weight:800;
+}
+.prize-sub{font-size:11px;color:var(--ink-soft);font-family:"Noto Sans KR",sans-serif;font-weight:700;margin-top:4px;line-height:1.35}
 .prize-count{font-size:17px;color:#f05c9f;white-space:nowrap}
 
 .history{display:grid;gap:7px;max-height:240px;overflow:auto}
@@ -371,7 +366,7 @@ button{cursor:pointer}
   <header class="top">
     <div class="brand">
       <div class="logo">☆</div>
-      <div><h1>KUJI DRAW</h1><small>ICHIBAN KUJI KIOSK</small></div>
+      <div><h1>스페셜땡이쿠지</h1><small>오늘도 행운을 뽑아보세요!</small></div>
     </div>
     <div class="top-actions">
       <button class="btn ghost" id="exportBtn">기록 내보내기</button>
@@ -409,7 +404,7 @@ button{cursor:pointer}
           <button class="btn ghost" id="addPrize">＋ 등급 추가</button>
           <div class="fields" style="margin-top:12px">
             <div class="field"><label for="lastPrize">라스트원상 이름 (선택)</label><input id="lastPrize" placeholder="예: 라스트원상"></div>
-            <div class="field"><label for="lastEnabled">라스트원상 사용</label><select id="lastEnabled"><option value="yes">사용</option><option value="no">사용 안 함</option></select></div>
+            <div class="field"><label for="lastEnabled">라스트원상 사용</label><select id="lastEnabled"><option value="no">사용 안 함</option><option value="yes">사용</option></select></div>
             <div class="field"><label for="ticketCount">티켓 총수</label><input id="ticketCount" disabled value="자동 계산"></div>
           </div>
           <div class="setup-actions">
@@ -461,6 +456,7 @@ button{cursor:pointer}
       </div>
     </div>
 
+    <!-- 마지막 당첨 결과 축하 화면: 분홍색 둥근 하트 배지 -->
     <div class="celebrate" id="celebrate">
       <div class="cel-heart-wrap">
         <svg viewBox="0 0 120 112" aria-hidden="true">
@@ -483,15 +479,21 @@ button{cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY='kuji-draw-state-v2';
+const KEY='kuji-draw-state-special-v1';
 const defaultPrizes=[
   {name:'A상',count:1},
   {name:'B상',count:2},
   {name:'C상',count:3},
   {name:'D상',count:4},
-  {name:'E상',count:5},
-  {name:'F상',count:8}
+  {name:'E상',count:5}
 ];
+const prizeMeta={
+  'A상':'호캉스',
+  'B상':'신발 / 카드지갑',
+  'C상':'잠옷 / 장갑 / 텀블러',
+  'D상':'립밤 / 커피 사주기 쿠폰 / 밥 사주기 쿠폰 / 간식 사주기 쿠폰',
+  'E상':'꽝 3개 / 존댓말 쓰기 쿠폰 / 무조건 YES 쿠폰'
+};
 
 let state=null;
 let editorRows=[];
@@ -502,7 +504,7 @@ let isDragging=false, dragStartX=0, currentPct=0;
 
 const $=id=>document.getElementById(id);
 
-/* 당첨 전: 모서리가 둥근 노란색 별 */
+/* 선택 화면 티켓: 모서리가 둥근 노란색 별 */
 function starSVG(){
   return `<svg class="shape-svg" viewBox="0 0 120 116" aria-hidden="true">
     <path class="star-outline" d="M60 14 L73.5 41.5 L104 46 L82 67.5 L87 98 L60 83.5 L33 98 L38 67.5 L16 46 L46.5 41.5 Z"/>
@@ -511,18 +513,15 @@ function starSVG(){
   </svg>`;
 }
 
-/* 당첨 후: 모서리가 둥근 분홍색 하트 */
-function heartSVG(){
-  return `<svg class="shape-svg" viewBox="0 0 120 112" aria-hidden="true">
-    <path class="heart-outline" d="M60 98 C56 98 14 70 14 38 C14 21 28 11 43 11 C52 11 57 16 60 22 C63 16 68 11 77 11 C92 11 106 21 106 38 C106 70 64 98 60 98 Z"/>
-    <path class="heart-round" d="M60 98 C56 98 14 70 14 38 C14 21 28 11 43 11 C52 11 57 16 60 22 C63 16 68 11 77 11 C92 11 106 21 106 38 C106 70 64 98 60 98 Z"/>
-    <ellipse class="heart-shine" cx="34" cy="31" rx="8" ry="5" transform="rotate(-32 34 31)"/>
-  </svg>`;
-}
-
 function getRankKey(name){
   const ch=String(name).trim().charAt(0).toUpperCase();
   return ['A','B','C','D','E'].includes(ch)?ch:'OTHER';
+}
+
+function formatPct(num,den){
+  if(!den) return '0%';
+  const v=(num/den)*100;
+  return Number.isInteger(v)? `${v}%` : `${v.toFixed(1)}%`;
 }
 
 function shuffle(a){
@@ -562,7 +561,7 @@ function load(){
       return;
     }
   }catch(e){}
-  makeGame(defaultPrizes,'라스트원상',true);
+  makeGame(defaultPrizes,'라스트원상',false);
 }
 
 function escapeHtml(s){
@@ -594,7 +593,7 @@ function render(){
     b.disabled=t.drawn;
     if(t.drawn){
       const shown=t.revealedPrize||t.prize;
-      b.innerHTML=`${heartSVG()}<div class="ticket-content"><span class="tlabel">${escapeHtml(shown)}</span><span class="tnum">NO.${numStr}</span></div>`;
+      b.innerHTML=`${starSVG()}<div class="ticket-content"><span class="tlabel">${escapeHtml(shown)}</span><span class="tnum">NO.${numStr}</span></div>`;
     }else{
       b.innerHTML=`${starSVG()}<div class="ticket-content"><span class="tnum">${numStr}</span><span class="tlabel">OPEN</span></div>`;
       b.addEventListener('click',()=>{
@@ -610,16 +609,33 @@ function render(){
     const row=document.createElement('div');
     row.className='prize-row';
     row.dataset.rank=getRankKey(p.name);
-    row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">초기 ${p.count}개</div></div><div class="prize-count">${p.remaining} / ${p.count}</div>`;
-    row.querySelector('.prize-name').textContent=p.name;
+    const desc=prizeMeta[p.name]||`초기 ${p.count}개`;
+    row.innerHTML=`
+      <div class="prize-left">
+        <div class="prize-top">
+          <span class="prize-name">${escapeHtml(p.name)}</span>
+          <span class="prize-prob">${formatPct(p.count,total)}</span>
+        </div>
+        <div class="prize-sub">${escapeHtml(desc)}</div>
+      </div>
+      <div class="prize-count">${p.remaining} / ${p.count}</div>
+    `;
     $('prizeList').appendChild(row);
   });
   if(state.lastEnabled){
     const row=document.createElement('div');
     row.className='prize-row';
     row.dataset.rank='OTHER';
-    row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">마지막 티켓 전용</div></div><div class="prize-count">1</div>`;
-    row.querySelector('.prize-name').textContent=state.lastName;
+    row.innerHTML=`
+      <div class="prize-left">
+        <div class="prize-top">
+          <span class="prize-name">${escapeHtml(state.lastName)}</span>
+          <span class="prize-prob">마지막 1장</span>
+        </div>
+        <div class="prize-sub">마지막 티켓 전용</div>
+      </div>
+      <div class="prize-count">1</div>
+    `;
     $('prizeList').appendChild(row);
   }
 
@@ -838,7 +854,7 @@ $('newGame').onclick=()=>{
 $('closeSetup').onclick=()=>$('setup').open=false;
 $('resetBtn').onclick=()=>{
   if(confirm('현재 추첨 기록과 진행 상황을 모두 초기화할까요?')){
-    makeGame(state.prizes.map(p=>({name:p.name,count:p.count})),'라스트원상',state.lastEnabled);
+    makeGame(state.prizes.map(p=>({name:p.name,count:p.count})),state.lastName,state.lastEnabled);
     showToast('쿠지가 초기화되었습니다.');
   }
 };
@@ -853,9 +869,9 @@ $('exportBtn').onclick=()=>{
 };
 
 load();
-renderEditors(defaultPrizes);
-$('lastPrize').value='라스트원상';
-$('lastEnabled').value='yes';
+renderEditors(state.prizes.map(p=>({name:p.name,count:p.count})));
+$('lastPrize').value=state.lastName||'라스트원상';
+$('lastEnabled').value=state.lastEnabled?'yes':'no';
 render();
 </script>
 </body>
