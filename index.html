@@ -443,3 +443,418 @@ button{cursor:pointer}
       <div class="logo">くじ</div>
       <div><h1>KUJI DRAW</h1><small>ICHIBAN KUJI KIOSK</small></div>
     </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="exportBtn">기록 내보내기</button>
+      <button class="btn primary" id="resetBtn">초기화</button>
+    </div>
+  </header>
+
+  <section class="kiosk-bar">
+    <div class="kiosk-status" id="kioskStatus"><em>0/1</em>개의 쿠폰이 선택되었습니다.</div>
+    <button class="btn primary" id="randomBtn">랜덤 선택</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span>남은 티켓</span><strong id="remaining">0<em>장</em></strong></div>
+    <div class="stat"><span>뽑은 티켓</span><strong id="drawn">0<em>장</em></strong></div>
+    <div class="stat"><span>남은 경품</span><strong id="prizesLeft">0<em>개</em></strong></div>
+  </section>
+
+  <main class="layout">
+    <section class="board">
+      <div class="section-head">
+        <h3>쿠지 티켓 선택</h3>
+        <small id="boardHint">원하는 티켓을 터치해 선택하세요</small>
+      </div>
+      <div class="ticket-grid" id="ticketGrid"></div>
+      <div class="confirm-bar">
+        <button class="btn green" id="confirmSelectBtn" disabled>선택 완료 (쿠폰 오픈)</button>
+      </div>
+
+      <details class="setup" id="setup">
+        <summary><span>⚙ 쿠지 설정 / 경품 수량 편집</span><span>＋</span></summary>
+        <div class="setup-body">
+          <p class="muted">각 등급의 이름과 수량을 입력한 뒤 새 쿠지로 시작하세요.</p>
+          <div id="prizeEditors"></div>
+          <button class="btn ghost" id="addPrize">＋ 등급 추가</button>
+          <div class="fields" style="margin-top:12px">
+            <div class="field"><label for="lastPrize">라스트원상 이름 (선택)</label><input id="lastPrize" placeholder="예: 라스트원상"></div>
+            <div class="field"><label for="lastEnabled">라스트원상 사용</label><select id="lastEnabled"><option value="yes">사용</option><option value="no">사용 안 함</option></select></div>
+            <div class="field"><label for="ticketCount">티켓 총수</label><input id="ticketCount" disabled value="자동 계산"></div>
+          </div>
+          <div class="setup-actions">
+            <button class="btn primary" id="newGame">설정 저장 후 새 쿠지 시작</button>
+            <button class="btn ghost" id="closeSetup">닫기</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <aside class="side">
+      <section class="sidecard"><h3>경품 현황</h3><div class="prize-list" id="prizeList"></div></section>
+      <section class="sidecard"><h3>최근 추첨 결과</h3><div class="history" id="history"><p class="muted">아직 뽑은 티켓이 없습니다.</p></div></section>
+    </aside>
+  </main>
+</div>
+
+<!-- 쿠폰 오픈 오버레이 -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="open-stage">
+    <div class="open-main" id="openMain">
+      <h2 class="open-title">쿠폰을 오픈합니다.</h2>
+      <p class="open-sub">화살표 부분을 오른쪽으로 밀거나<br>'쿠폰 오픈' 버튼을 눌러주세요.</p>
+
+      <div class="coupon-wrap" id="couponWrap">
+        <div class="coupon-result">
+          <div class="res-rank" id="resRank">A</div>
+          <div class="res-name" id="resName">A상 당첨!</div>
+        </div>
+
+        <div class="coupon-cover" id="couponCover">
+          <div class="cover-center-box">
+            <div class="c-logo">一番くじ</div>
+            <div class="c-main" id="coverTicketNo">NO.01</div>
+          </div>
+        </div>
+
+        <div class="drag-arrow" id="dragArrow" role="slider" aria-label="화살표를 오른쪽으로 밀어 쿠폰 오픈" tabindex="0">▶</div>
+      </div>
+
+      <div class="open-count">1 / 1</div>
+      <div class="open-actions">
+        <button class="btn yellow" id="manualOpenBtn">쿠폰 오픈</button>
+        <button class="btn green" id="autoOpenBtn">자동 오픈</button>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn ghost" id="cancelOpenBtn">다시 고르기</button>
+      </div>
+    </div>
+
+    <div class="celebrate" id="celebrate">
+      <div class="cel-badge" id="celBadge">A</div>
+      <h2 class="cel-title">축하합니다!</h2>
+      <p class="cel-prize" id="celPrize">A상 당첨</p>
+      <button class="btn green" id="doneBtn" style="min-width:180px;border-radius:999px;margin-top:8px">확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='kuji-draw-state-v2';
+const defaultPrizes=[
+  {name:'A상',count:1},
+  {name:'B상',count:2},
+  {name:'C상',count:3},
+  {name:'D상',count:4},
+  {name:'E상',count:5},
+  {name:'F상',count:8}
+];
+
+let state=null;
+let editorRows=[];
+let selectedIndex=null;
+let pendingIndex=null, pendingPrize=null, pendingIsLast=false;
+let isRevealed=false;
+let isDragging=false, dragStartX=0, currentX=0, maxX=0;
+
+const $=id=>document.getElementById(id);
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+
+function makeGame(prizes,lastName,lastEnabled){
+  const tickets=[];
+  prizes.forEach(p=>{
+    for(let i=0;i<p.count;i++) tickets.push({prize:p.name,drawn:false,revealedPrize:null});
+  });
+  shuffle(tickets);
+  selectedIndex=null;
+  state={
+    prizes:prizes.map(p=>({...p,remaining:p.count})),
+    tickets,
+    history:[],
+    lastName:lastName||'라스트원상',
+    lastEnabled,
+    created:Date.now()
+  };
+  save();
+  render();
+}
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){
+      state=JSON.parse(raw);
+      if(!state.tickets||!state.prizes) throw 0;
+      return;
+    }
+  }catch(e){}
+  makeGame(defaultPrizes,'라스트원상',true);
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function render(){
+  const total=state.tickets.length;
+  const done=state.tickets.filter(t=>t.drawn).length;
+  const left=total-done;
+
+  $('remaining').innerHTML=left+'<em>장</em>';
+  $('drawn').innerHTML=done+'<em>장</em>';
+  $('prizesLeft').innerHTML=state.prizes.reduce((n,p)=>n+p.remaining,0)+'<em>개</em>';
+  $('boardHint').textContent=left?`총 ${total}장 · ${done}장 추첨 완료`:'모든 티켓을 뽑았습니다';
+
+  if(selectedIndex!==null && state.tickets[selectedIndex]?.drawn) selectedIndex=null;
+  $('kioskStatus').innerHTML=`<em>${selectedIndex!==null?1:0}/1</em>개의 쿠폰이 선택되었습니다.`;
+  $('confirmSelectBtn').disabled=(selectedIndex===null);
+  $('randomBtn').disabled=(left===0);
+
+  const grid=$('ticketGrid');
+  grid.innerHTML='';
+  state.tickets.forEach((t,i)=>{
+    const numStr=String(i+1).padStart(2,'0');
+    const b=document.createElement('button');
+    const isSel=(selectedIndex===i && !t.drawn);
+    b.className='ticket'+(t.drawn?' drawn':'')+(isSel?' selected':'');
+    b.disabled=t.drawn;
+    if(t.drawn){
+      const shown=t.revealedPrize||t.prize;
+      b.innerHTML=`<span class="tlabel">${escapeHtml(shown)}</span><span class="tnum">NO.${numStr}</span>`;
+    }else{
+      b.innerHTML=`<span class="tlabel">一番くじ</span><span class="tnum">NO.${numStr}</span>`;
+      b.addEventListener('click',()=>{
+        selectedIndex=(selectedIndex===i)?null:i;
+        render();
+      });
+    }
+    grid.appendChild(b);
+  });
+
+  $('prizeList').innerHTML='';
+  state.prizes.forEach(p=>{
+    const row=document.createElement('div');
+    row.className='prize-row';
+    row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">초기 ${p.count}개</div></div><div class="prize-count">${p.remaining} / ${p.count}</div>`;
+    row.querySelector('.prize-name').textContent=p.name;
+    $('prizeList').appendChild(row);
+  });
+  if(state.lastEnabled){
+    const row=document.createElement('div');
+    row.className='prize-row';
+    row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">마지막 티켓 전용</div></div><div class="prize-count">1</div>`;
+    row.querySelector('.prize-name').textContent=state.lastName;
+    $('prizeList').appendChild(row);
+  }
+
+  $('history').innerHTML=state.history.length
+    ? state.history.slice().reverse().slice(0,20).map(h=>`<div class="history-row"><span>NO.${String(h.no).padStart(2,'0')}</span><span>${escapeHtml(h.prize)}</span></div>`).join('')
+    : '<p class="muted">아직 뽑은 티켓이 없습니다.</p>';
+}
+
+$('randomBtn').onclick=()=>{
+  const avail=state.tickets.map((t,i)=>t.drawn?-1:i).filter(i=>i>=0);
+  if(!avail.length) return;
+  selectedIndex=avail[Math.floor(Math.random()*avail.length)];
+  render();
+  showToast(`NO.${String(selectedIndex+1).padStart(2,'0')} 티켓이 선택되었습니다.`);
+};
+
+$('confirmSelectBtn').onclick=()=>{
+  if(selectedIndex===null) return;
+  openCouponModal(selectedIndex);
+};
+
+function updateCover(pct){
+  const clamped=Math.max(0,Math.min(100,pct));
+  $('couponCover').style.setProperty('--cut',clamped+'%');
+}
+
+function openCouponModal(i){
+  const t=state.tickets[i];
+  if(!t||t.drawn) return;
+  const remainingBefore=state.tickets.filter(x=>!x.drawn).length;
+  const isLast=state.lastEnabled && remainingBefore===1;
+  const prize=isLast?state.lastName:t.prize;
+  const rank=prize.replace(/상$/,'').slice(0,3);
+
+  pendingIndex=i;
+  pendingPrize=prize;
+  pendingIsLast=isLast;
+  isRevealed=false;
+  currentX=0;
+
+  $('coverTicketNo').textContent=`NO.${String(i+1).padStart(2,'0')}`;
+  $('resRank').textContent=rank;
+  $('resName').textContent=prize+' 당첨!';
+  $('celBadge').textContent=rank;
+  $('celPrize').textContent=isLast?`${prize} (라스트원상)`:`${prize} 당첨`;
+
+  $('openMain').classList.remove('hide');
+  $('celebrate').classList.remove('show');
+  $('dragArrow').classList.remove('hidden','dragging');
+  $('dragArrow').style.left='10px';
+  $('couponCover').classList.remove('dragging');
+  updateCover(0);
+
+  $('overlay').classList.add('show');
+}
+
+function completeOpen(){
+  if(isRevealed||pendingIndex===null) return;
+  const t=state.tickets[pendingIndex];
+  if(!t||t.drawn) return;
+
+  isRevealed=true;
+  t.drawn=true;
+  t.revealedPrize=pendingPrize;
+
+  const p=state.prizes.find(x=>x.name===t.prize);
+  if(p && p.remaining>0) p.remaining--;
+
+  state.history.push({no:pendingIndex+1,prize:pendingPrize,time:new Date().toISOString()});
+  selectedIndex=null;
+  save();
+  render();
+
+  updateCover(100);
+  $('dragArrow').classList.add('hidden');
+
+  setTimeout(()=>{
+    $('openMain').classList.add('hide');
+    $('celebrate').classList.add('show');
+  },420);
+}
+
+// 가운데 초록 화살표 드래그 (영상과 동일한 직접 드래그 방식)
+const arrow=$('dragArrow');
+const wrap=$('couponWrap');
+const cover=$('couponCover');
+
+arrow.addEventListener('pointerdown',e=>{
+  if(isRevealed) return;
+  isDragging=true;
+  maxX=Math.max(1, wrap.clientWidth - arrow.offsetWidth - 20);
+  dragStartX=e.clientX - currentX;
+  arrow.classList.add('dragging');
+  cover.classList.add('dragging');
+  arrow.setPointerCapture(e.pointerId);
+});
+
+arrow.addEventListener('pointermove',e=>{
+  if(!isDragging||isRevealed) return;
+  currentX=Math.max(0,Math.min(maxX, e.clientX - dragStartX));
+  arrow.style.left=(10 + currentX)+'px';
+  updateCover((currentX/maxX)*100);
+});
+
+function endDrag(e){
+  if(!isDragging) return;
+  isDragging=false;
+  arrow.classList.remove('dragging');
+  cover.classList.remove('dragging');
+  if(arrow.hasPointerCapture && arrow.hasPointerCapture(e.pointerId)){
+    arrow.releasePointerCapture(e.pointerId);
+  }
+  if((currentX/(maxX||1))*100 >= 55){
+    completeOpen();
+  }else{
+    currentX=0;
+    arrow.style.left='10px';
+    updateCover(0);
+  }
+}
+
+arrow.addEventListener('pointerup',endDrag);
+arrow.addEventListener('pointercancel',endDrag);
+arrow.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){
+    e.preventDefault();
+    completeOpen();
+  }
+});
+
+$('manualOpenBtn').onclick=completeOpen;
+$('autoOpenBtn').onclick=completeOpen;
+$('cancelOpenBtn').onclick=()=>{
+  if(isRevealed) return;
+  $('overlay').classList.remove('show');
+  pendingIndex=null;
+};
+$('doneBtn').onclick=()=>{
+  $('overlay').classList.remove('show');
+  pendingIndex=null;
+};
+
+function showToast(msg){
+  $('toast').textContent=msg;
+  $('toast').style.display='block';
+  setTimeout(()=>$('toast').style.display='none',2200);
+}
+
+function renderEditors(rows=defaultPrizes){
+  editorRows=rows.map(x=>({...x}));
+  $('prizeEditors').innerHTML='';
+  editorRows.forEach((p,i)=>addEditor(p,i));
+}
+function addEditor(p={name:'새 등급',count:1},i=editorRows.length){
+  const row=document.createElement('div');
+  row.className='prize-editor';
+  row.innerHTML='<input aria-label="등급 이름"><input aria-label="수량" type="number" min="0" step="1"><button class="remove" title="삭제">×</button>';
+  row.children[0].value=p.name;
+  row.children[1].value=p.count;
+  row.children[0].addEventListener('input',e=>{editorRows[i].name=e.target.value});
+  row.children[1].addEventListener('input',e=>{editorRows[i].count=Math.max(0,parseInt(e.target.value||'0',10));updateTotal()});
+  row.querySelector('button').addEventListener('click',()=>{editorRows.splice(i,1);renderEditors(editorRows);updateTotal()});
+  $('prizeEditors').appendChild(row);
+  updateTotal();
+}
+function updateTotal(){
+  $('ticketCount').value=editorRows.reduce((n,p)=>n+(Number(p.count)||0),0)+'장';
+}
+
+$('addPrize').onclick=()=>{editorRows.push({name:'새 등급',count:1});renderEditors(editorRows)};
+$('newGame').onclick=()=>{
+  const clean=editorRows.map(p=>({name:String(p.name).trim(),count:Math.max(0,Math.floor(Number(p.count)||0))})).filter(p=>p.name&&p.count>0);
+  if(!clean.length){showToast('경품 등급과 수량을 하나 이상 입력하세요.');return}
+  if(new Set(clean.map(p=>p.name)).size!==clean.length){showToast('등급 이름이 중복되지 않게 입력하세요.');return}
+  if(!confirm('새 쿠지를 시작하면 현재 추첨 진행 상황이 초기화됩니다. 계속할까요?'))return;
+  makeGame(clean,$('lastPrize').value.trim()||'라스트원상',$('lastEnabled').value==='yes');
+  $('setup').open=false;
+  showToast('새 쿠지가 준비되었습니다.');
+};
+$('closeSetup').onclick=()=>$('setup').open=false;
+$('resetBtn').onclick=()=>{
+  if(confirm('현재 추첨 기록과 진행 상황을 모두 초기화할까요?')){
+    makeGame(state.prizes.map(p=>({name:p.name,count:p.count})),'라스트원상',state.lastEnabled);
+    showToast('쿠지가 초기화되었습니다.');
+  }
+};
+$('exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='kuji-draw-history.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('추첨 기록을 저장했습니다.');
+};
+
+load();
+renderEditors(defaultPrizes);
+$('lastPrize').value='라스트원상';
+$('lastEnabled').value='yes';
+render();
+</script>
+</body>
+</html>
