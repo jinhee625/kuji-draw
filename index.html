@@ -46,7 +46,7 @@ button{cursor:pointer}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
   width:46px;height:46px;border-radius:15px;
-  background:linear-gradient(145deg,#ffd1e6,#ff9ac7);
+  background:linear-gradient(145deg,#fff0a8,#ffe066);
   border:3px solid var(--ink);
   display:grid;place-items:center;font-size:22px;
   box-shadow:0 4px 0 var(--ink);color:var(--ink);
@@ -106,7 +106,7 @@ button{cursor:pointer}
 .section-head h3{margin:0;font-size:18px}
 .section-head small{color:var(--ink-soft);font-size:12px;font-family:"Noto Sans KR",sans-serif;font-weight:600}
 
-/* ================= 별 모양 메인 티켓 ================= */
+/* ================= 당첨 전(둥근 노란 별) / 당첨 후(둥근 분홍 하트) 티켓 ================= */
 .ticket-grid{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
@@ -121,13 +121,45 @@ button{cursor:pointer}
   transition:transform .16s cubic-bezier(.22,1,.36,1), filter .15s;
   user-select:none;-webkit-user-select:none;
 }
-.ticket svg.star-svg{
+.ticket svg.shape-svg{
   width:100%;height:100%;overflow:visible;
   filter:drop-shadow(0 4px 0 rgba(74,48,64,.18));
 }
-.ticket .star-fill{fill:#f4b6ff;transition:fill .15s}
-.ticket .star-outline{fill:none;stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
+.ticket .shape-fill{transition:fill .15s}
+.ticket .star-fill{fill:#ffe066}
+.ticket .star-round{
+  fill:#ffe066;
+  stroke:#ffe066;
+  stroke-width:10;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  transition:fill .15s, stroke .15s;
+}
+.ticket .star-outline{
+  fill:none;
+  stroke:var(--ink);
+  stroke-width:15;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
 .ticket .star-shine{fill:rgba(255,255,255,.78)}
+
+.ticket .heart-round{
+  fill:#ffb3d1;
+  stroke:#ffb3d1;
+  stroke-width:4;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.ticket .heart-outline{
+  fill:none;
+  stroke:var(--ink);
+  stroke-width:11;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+}
+.ticket .heart-shine{fill:rgba(255,255,255,.8)}
+
 .ticket:hover:not(:disabled){transform:translateY(-4px) scale(1.07)}
 .ticket:active:not(:disabled){transform:scale(.96)}
 
@@ -141,7 +173,8 @@ button{cursor:pointer}
 
 /* 선택됨 상태 (민트 별 + 체크) */
 .ticket.selected{transform:scale(1.1);z-index:2}
-.ticket.selected .star-fill{fill:#9ee6cb}
+.ticket.selected .star-round,
+.ticket.selected .star-fill{fill:#9ee6cb;stroke:#9ee6cb}
 .ticket.selected::after{
   content:"✓";position:absolute;top:2px;right:4px;
   width:24px;height:24px;border-radius:50%;
@@ -150,13 +183,11 @@ button{cursor:pointer}
   display:grid;place-items:center;box-shadow:0 2px 0 var(--ink);
 }
 
-/* 이미 뽑은 별 티켓 (회색 별 + 등급 표시) */
-.ticket.drawn{cursor:default;opacity:.72}
-.ticket.drawn .star-fill{fill:#e9e1ec}
-.ticket.drawn .star-shine{opacity:.3}
-.ticket.drawn .ticket-content{color:#7a6b80}
-.ticket.drawn .tlabel{font-size:13px;color:var(--ink);font-family:"Jua",sans-serif}
-.ticket.drawn .tnum{font-size:10px;font-family:"Noto Sans KR",sans-serif}
+/* 당첨 후 (둥근 분홍 하트 + 등급 표시) */
+.ticket.drawn{cursor:default;opacity:.92}
+.ticket.drawn .ticket-content{color:var(--ink);padding-top:5px}
+.ticket.drawn .tlabel{font-size:14px;color:var(--ink);font-family:"Jua",sans-serif}
+.ticket.drawn .tnum{font-size:10px;font-family:"Noto Sans KR",sans-serif;opacity:.8}
 
 .confirm-bar{margin-top:16px;display:flex;justify-content:center}
 .confirm-bar .btn{min-width:230px;min-height:50px;font-size:16px}
@@ -295,23 +326,23 @@ button{cursor:pointer}
 .open-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .open-actions .btn{min-width:138px;min-height:46px;font-size:16px}
 
-/* 마지막 당첨 결과 화면 (별 배지) */
+/* 마지막 당첨 결과 화면 (분홍색 둥근 하트 배지) */
 .celebrate{display:none;flex-direction:column;align-items:center;gap:12px}
 .celebrate.show{display:flex}
 .open-main.hide{display:none}
 
-.cel-star-wrap{
+.cel-heart-wrap{
   position:relative;width:min(280px,80vw);aspect-ratio:1/1;
   display:grid;place-items:center;
   filter:drop-shadow(0 8px 0 rgba(74,48,64,.16));
 }
-.cel-star-wrap svg{width:100%;height:100%;overflow:visible}
-.cel-star-text{
+.cel-heart-wrap svg{width:100%;height:100%;overflow:visible}
+.cel-heart-text{
   position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;padding-top:14px;text-align:center;
+  align-items:center;justify-content:center;padding-top:10px;text-align:center;
 }
-.cel-star-rank{font-size:clamp(40px,9.5vw,56px);color:var(--ink);line-height:1}
-.cel-star-sub{font-size:clamp(14px,3.2vw,16px);color:#6b4158;font-family:"Noto Sans KR",sans-serif;font-weight:900;margin-top:4px}
+.cel-heart-rank{font-size:clamp(42px,10vw,58px);color:var(--ink);line-height:1}
+.cel-heart-sub{font-size:clamp(14px,3.2vw,16px);color:#6b4158;font-family:"Noto Sans KR",sans-serif;font-weight:900;margin-top:4px}
 .cel-title{font-size:clamp(28px,5vw,36px);color:#ff5fa2;-webkit-text-stroke:1.2px var(--ink);text-shadow:0 3px 0 #fff;margin:0}
 .cel-prize{font-size:clamp(18px,3.8vw,22px);color:var(--ink);margin:0}
 
@@ -390,8 +421,8 @@ button{cursor:pointer}
     </section>
 
     <aside class="side">
-      <section class="sidecard"><h3>☆ 경품 현황</h3><div class="prize-list" id="prizeList"></div></section>
-      <section class="sidecard"><h3>☆ 최근 추첨 결과</h3><div class="history" id="history"><p class="muted">아직 뽑은 티켓이 없습니다.</p></div></section>
+      <section class="sidecard"><h3>♡ 경품 현황</h3><div class="prize-list" id="prizeList"></div></section>
+      <section class="sidecard"><h3>♡ 최근 추첨 결과</h3><div class="history" id="history"><p class="muted">아직 뽑은 티켓이 없습니다.</p></div></section>
     </aside>
   </main>
 </div>
@@ -431,14 +462,15 @@ button{cursor:pointer}
     </div>
 
     <div class="celebrate" id="celebrate">
-      <div class="cel-star-wrap">
-        <svg viewBox="0 0 120 116" aria-hidden="true">
-          <path d="M60 10 L74.5 40.5 L108 45 L83.5 68 L89.5 101 L60 85 L30.5 101 L36.5 68 L12 45 L45.5 40.5 Z" fill="#f4b6ff" stroke="#4a3040" stroke-width="6.5" stroke-linejoin="round"/>
-          <ellipse cx="44" cy="48" rx="7" ry="4.5" transform="rotate(-25 44 48)" fill="rgba(255,255,255,0.85)"/>
+      <div class="cel-heart-wrap">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <path d="M60 98 C56 98 14 70 14 38 C14 21 28 11 43 11 C52 11 57 16 60 22 C63 16 68 11 77 11 C92 11 106 21 106 38 C106 70 64 98 60 98 Z" fill="#ffb3d1" stroke="#4a3040" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M60 98 C56 98 14 70 14 38 C14 21 28 11 43 11 C52 11 57 16 60 22 C63 16 68 11 77 11 C92 11 106 21 106 38 C106 70 64 98 60 98 Z" fill="#ffb3d1"/>
+          <ellipse cx="34" cy="31" rx="8" ry="5" transform="rotate(-32 34 31)" fill="rgba(255,255,255,0.85)"/>
         </svg>
-        <div class="cel-star-text">
-          <div class="cel-star-rank" id="celBadge">A</div>
-          <div class="cel-star-sub" id="celStarSub">당첨!</div>
+        <div class="cel-heart-text">
+          <div class="cel-heart-rank" id="celBadge">A</div>
+          <div class="cel-heart-sub" id="celHeartSub">당첨!</div>
         </div>
       </div>
       <h2 class="cel-title">축하합니다!</h2>
@@ -470,11 +502,21 @@ let isDragging=false, dragStartX=0, currentPct=0;
 
 const $=id=>document.getElementById(id);
 
+/* 당첨 전: 모서리가 둥근 노란색 별 */
 function starSVG(){
-  return `<svg class="star-svg" viewBox="0 0 120 116" aria-hidden="true">
-    <path class="star-fill" d="M60 10 L74.5 40.5 L108 45 L83.5 68 L89.5 101 L60 85 L30.5 101 L36.5 68 L12 45 L45.5 40.5 Z"/>
-    <ellipse class="star-shine" cx="44" cy="48" rx="7" ry="4.5" transform="rotate(-25 44 48)"/>
-    <path class="star-outline" d="M60 10 L74.5 40.5 L108 45 L83.5 68 L89.5 101 L60 85 L30.5 101 L36.5 68 L12 45 L45.5 40.5 Z"/>
+  return `<svg class="shape-svg" viewBox="0 0 120 116" aria-hidden="true">
+    <path class="star-outline" d="M60 14 L73.5 41.5 L104 46 L82 67.5 L87 98 L60 83.5 L33 98 L38 67.5 L16 46 L46.5 41.5 Z"/>
+    <path class="star-round" d="M60 14 L73.5 41.5 L104 46 L82 67.5 L87 98 L60 83.5 L33 98 L38 67.5 L16 46 L46.5 41.5 Z"/>
+    <ellipse class="star-shine" cx="44" cy="49" rx="7.5" ry="4.5" transform="rotate(-24 44 49)"/>
+  </svg>`;
+}
+
+/* 당첨 후: 모서리가 둥근 분홍색 하트 */
+function heartSVG(){
+  return `<svg class="shape-svg" viewBox="0 0 120 112" aria-hidden="true">
+    <path class="heart-outline" d="M60 98 C56 98 14 70 14 38 C14 21 28 11 43 11 C52 11 57 16 60 22 C63 16 68 11 77 11 C92 11 106 21 106 38 C106 70 64 98 60 98 Z"/>
+    <path class="heart-round" d="M60 98 C56 98 14 70 14 38 C14 21 28 11 43 11 C52 11 57 16 60 22 C63 16 68 11 77 11 C92 11 106 21 106 38 C106 70 64 98 60 98 Z"/>
+    <ellipse class="heart-shine" cx="34" cy="31" rx="8" ry="5" transform="rotate(-32 34 31)"/>
   </svg>`;
 }
 
@@ -552,7 +594,7 @@ function render(){
     b.disabled=t.drawn;
     if(t.drawn){
       const shown=t.revealedPrize||t.prize;
-      b.innerHTML=`${starSVG()}<div class="ticket-content"><span class="tlabel">${escapeHtml(shown)}</span><span class="tnum">NO.${numStr}</span></div>`;
+      b.innerHTML=`${heartSVG()}<div class="ticket-content"><span class="tlabel">${escapeHtml(shown)}</span><span class="tnum">NO.${numStr}</span></div>`;
     }else{
       b.innerHTML=`${starSVG()}<div class="ticket-content"><span class="tnum">${numStr}</span><span class="tlabel">OPEN</span></div>`;
       b.addEventListener('click',()=>{
@@ -635,7 +677,7 @@ function openCouponModal(i){
   $('resRank').textContent=rank;
   $('resName').textContent=prize+' 당첨!';
   $('celBadge').textContent=rank;
-  $('celStarSub').textContent=prize+' 당첨!';
+  $('celHeartSub').textContent=prize+' 당첨!';
   $('celPrize').textContent=isLast?`${prize} (라스트원상)`:`${prize} 당첨`;
 
   setSuspense(false);
