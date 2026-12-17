@@ -4,25 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffe7f3">
-<title>스페셜 땡이 쿠지</title>
+<title>KUJI DRAW</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#4b3042;
+  --ink:#4a3040;
   --ink-soft:#7a5b6e;
   --bg1:#fff4fb;
   --bg2:#ffe8f6;
   --card:#ffffff;
   --pink:#ff9fc8;
-  --pink-deep:#f474ad;
   --lavender:#d6b4ff;
   --sky:#9ad9ff;
   --mint:#9ee6cb;
   --peach:#ffd38a;
   --line:#e9cbe0;
-  --shadow:0 8px 0 rgba(122,91,110,.12), 0 12px 24px rgba(173,110,148,.16);
+  --shadow:0 8px 0 rgba(74,48,64,.12), 0 12px 24px rgba(173,110,148,.16);
 }
 *{box-sizing:border-box}
 body{
@@ -41,175 +40,73 @@ body{
 }
 button,input,select{font:inherit}
 button{cursor:pointer}
-.app{max-width:1120px;margin:auto;padding:20px 16px 48px}
+.app{max-width:1180px;margin:auto;padding:18px 18px 46px}
 
-/* 상단 헤더 */
-.top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
-}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{
-  width:48px;height:48px;
-  border-radius:16px;
+  width:46px;height:46px;border-radius:15px;
   background:linear-gradient(145deg,#ffd1e6,#ff9ac7);
   border:3px solid var(--ink);
-  display:grid;place-items:center;
-  font-size:24px;
-  box-shadow:0 4px 0 var(--ink);
+  display:grid;place-items:center;font-size:22px;
+  box-shadow:0 4px 0 var(--ink);color:var(--ink);
 }
 .brand h1{
-  font-size:clamp(22px,3.5vw,28px);
-  margin:0;
-  color:#ff6ea9;
-  -webkit-text-stroke:1.2px var(--ink);
-  text-shadow:0 2px 0 #fff, 0 3px 0 rgba(75,48,66,.22);
-  letter-spacing:.5px;
+  font-size:22px;letter-spacing:1px;margin:0;color:#ff6ea9;
+  -webkit-text-stroke:1.1px var(--ink);
+  text-shadow:0 2px 0 #fff, 0 3px 0 rgba(74,48,64,.22);
 }
-.brand small{
-  display:block;
-  color:var(--ink-soft);
-  font-size:12px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:700;
-}
+.brand small{display:block;color:var(--ink-soft);font-size:11px;font-family:"Noto Sans KR",sans-serif;font-weight:700;letter-spacing:1px;margin-top:2px}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap}
 
 .btn{
   border:2.5px solid var(--ink);
-  background:#fff;
-  color:var(--ink);
-  padding:9px 15px;
-  border-radius:999px;
-  font-weight:700;
-  font-size:14px;
-  min-height:42px;
+  background:#fff;color:var(--ink);
+  padding:9px 15px;border-radius:999px;font-weight:700;font-size:14px;min-height:42px;
   box-shadow:0 3px 0 var(--ink);
   transition:transform .1s, box-shadow .1s, filter .15s;
 }
 .btn:hover:not(:disabled){filter:brightness(1.03)}
 .btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
-.btn.pink{background:linear-gradient(180deg,#ffb8d9,#ff8fc2)}
-.btn.lavender{background:linear-gradient(180deg,#e4ccff,#cfa6ff)}
-.btn.mint{background:linear-gradient(180deg,#bdf2dd,#8ee0c0)}
+.btn.primary{background:linear-gradient(180deg,#ffb8d9,#ff8fc2)}
+.btn.green{background:linear-gradient(180deg,#bdf2dd,#8ee0c0)}
 .btn.yellow{background:linear-gradient(180deg,#ffeaa3,#ffd26a)}
+.btn.lavender{background:linear-gradient(180deg,#e4ccff,#cfa6ff)}
 .btn.ghost{background:#fff8fc}
 
-/* 히어로 배너 */
-.hero{
+.kiosk-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:13px 18px;border-radius:20px;
   background:linear-gradient(135deg,#fff,#fff3fa);
   border:3px solid var(--ink);
-  border-radius:24px;
-  padding:16px 20px;
-  box-shadow:0 6px 0 rgba(75,48,66,.12);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
+  box-shadow:0 5px 0 rgba(74,48,64,.12);
+  margin-bottom:14px;flex-wrap:wrap;
 }
-.hero h2{
-  margin:0 0 4px;
-  font-size:clamp(20px,3vw,26px);
-  color:var(--ink);
-}
-.hero p{
-  margin:0;
-  color:var(--ink-soft);
-  font-size:14px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:600;
-}
-.hero-right{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-.kiosk-status{
-  background:#fff;
-  border:2.5px solid var(--ink);
-  border-radius:999px;
-  padding:8px 16px;
-  font-size:15px;
-  color:var(--ink);
-}
-.kiosk-status em{
-  font-style:normal;
-  color:#f05c9f;
-}
+.kiosk-status{font-size:clamp(15px,2.2vw,18px);color:var(--ink)}
+.kiosk-status em{font-style:normal;color:#f05c9f}
 
-/* 상단 통계 */
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-  margin-bottom:14px;
-}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .stat{
-  background:#fff;
-  border:3px solid var(--ink);
-  border-radius:18px;
-  padding:12px 14px;
-  text-align:center;
-  box-shadow:0 4px 0 rgba(75,48,66,.1);
+  background:#fff;border:3px solid var(--ink);border-radius:18px;
+  padding:11px 14px;text-align:center;
+  box-shadow:0 4px 0 rgba(74,48,64,.1);
 }
-.stat span{
-  display:block;
-  color:var(--ink-soft);
-  font-size:12px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:700;
-}
-.stat strong{
-  font-size:clamp(22px,3vw,28px);
-  color:#f05c9f;
-  display:block;
-  margin-top:2px;
-}
-.stat strong em{
-  font-style:normal;
-  font-size:14px;
-  color:var(--ink);
-  margin-left:3px;
-}
+.stat span{display:block;color:var(--ink-soft);font-size:12px;font-family:"Noto Sans KR",sans-serif;font-weight:700}
+.stat strong{font-size:24px;color:#f05c9f;display:block;margin-top:2px}
+.stat strong em{font-style:normal;font-size:13px;color:var(--ink);margin-left:3px}
 
-.layout{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 330px;
-  gap:16px;
-  align-items:start;
-}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
 .board,.sidecard{
-  background:#fff;
-  border:3px solid var(--ink);
-  border-radius:24px;
+  background:#fff;border:3px solid var(--ink);border-radius:24px;
   box-shadow:var(--shadow);
 }
 .board{padding:18px}
-.section-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:14px;
-  flex-wrap:wrap;
-}
-.section-head h3{margin:0;font-size:19px}
-.section-head small{
-  color:var(--ink-soft);
-  font-size:12px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:600;
-}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.section-head h3{margin:0;font-size:18px}
+.section-head small{color:var(--ink-soft);font-size:12px;font-family:"Noto Sans KR",sans-serif;font-weight:600}
 
-/* ================= 2번 사진 스타일 하트 티켓 그리드 ================= */
+/* ================= 별 모양 메인 티켓 ================= */
 .ticket-grid{
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
@@ -218,343 +115,139 @@ button{cursor:pointer}
   padding:6px 2px 10px;
 }
 .ticket{
-  width:100%;
-  max-width:116px;
-  aspect-ratio:1/1;
-  border:0;
-  background:transparent;
-  padding:0;
-  position:relative;
-  display:grid;
-  place-items:center;
+  width:100%;max-width:116px;aspect-ratio:1/1;
+  border:0;background:transparent;padding:0;
+  position:relative;display:grid;place-items:center;
   transition:transform .16s cubic-bezier(.22,1,.36,1), filter .15s;
-  user-select:none;
-  -webkit-user-select:none;
+  user-select:none;-webkit-user-select:none;
 }
-.ticket svg.heart-svg{
-  width:100%;
-  height:100%;
-  overflow:visible;
-  filter:drop-shadow(0 4px 0 rgba(75,48,66,.18));
+.ticket svg.star-svg{
+  width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 4px 0 rgba(74,48,64,.18));
 }
-.ticket .heart-fill{
-  fill:#f4b6ff;
-  transition:fill .15s;
-}
-.ticket .heart-outline{
-  fill:none;
-  stroke:var(--ink);
-  stroke-width:6.5;
-  stroke-linejoin:round;
-}
-.ticket .heart-shine{
-  fill:rgba(255,255,255,.78);
-}
-.ticket:hover:not(:disabled){
-  transform:translateY(-4px) scale(1.07);
-}
-.ticket:active:not(:disabled){
-  transform:scale(.96);
-}
+.ticket .star-fill{fill:#f4b6ff;transition:fill .15s}
+.ticket .star-outline{fill:none;stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
+.ticket .star-shine{fill:rgba(255,255,255,.78)}
+.ticket:hover:not(:disabled){transform:translateY(-4px) scale(1.07)}
+.ticket:active:not(:disabled){transform:scale(.96)}
+
 .ticket-content{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding-top:6px;
-  pointer-events:none;
-  color:var(--ink);
-  line-height:1.1;
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-top:8px;pointer-events:none;color:var(--ink);line-height:1.1;
 }
-.ticket .tnum{
-  font-size:clamp(18px,2.4vw,24px);
-  font-weight:900;
-}
-.ticket .tlabel{
-  font-size:11px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:800;
-  margin-top:1px;
-  opacity:.88;
-}
+.ticket .tlabel{font-size:11px;font-family:"Noto Sans KR",sans-serif;font-weight:800;opacity:.9}
+.ticket .tnum{font-size:clamp(15px,2.1vw,21px);font-weight:900;margin-top:1px}
 
-/* 선택됨 상태 */
-.ticket.selected{
-  transform:scale(1.1);
-  z-index:2;
-}
-.ticket.selected .heart-fill{
-  fill:#9ee6cb;
-}
+/* 선택됨 상태 (민트 별 + 체크) */
+.ticket.selected{transform:scale(1.1);z-index:2}
+.ticket.selected .star-fill{fill:#9ee6cb}
 .ticket.selected::after{
-  content:"✓";
-  position:absolute;
-  top:2px;
-  right:4px;
-  width:24px;
-  height:24px;
-  border-radius:50%;
-  background:#5dd6a7;
-  border:2.5px solid var(--ink);
-  color:#1c3d30;
-  font-size:13px;
-  font-weight:900;
-  display:grid;
-  place-items:center;
-  box-shadow:0 2px 0 var(--ink);
+  content:"✓";position:absolute;top:2px;right:4px;
+  width:24px;height:24px;border-radius:50%;
+  background:#5dd6a7;border:2.5px solid var(--ink);
+  color:#1c3d30;font-size:13px;font-weight:900;
+  display:grid;place-items:center;box-shadow:0 2px 0 var(--ink);
 }
 
-/* 이미 뽑은 하트 티켓 */
-.ticket.drawn{
-  cursor:default;
-  opacity:.72;
-}
-.ticket.drawn .heart-fill{
-  fill:#e9e1ec;
-}
-.ticket.drawn .heart-shine{
-  opacity:.3;
-}
-.ticket.drawn .ticket-content{
-  color:#7a6b80;
-}
-.ticket.drawn .tnum{
-  font-size:16px;
-}
+/* 이미 뽑은 별 티켓 (회색 별 + 등급 표시) */
+.ticket.drawn{cursor:default;opacity:.72}
+.ticket.drawn .star-fill{fill:#e9e1ec}
+.ticket.drawn .star-shine{opacity:.3}
+.ticket.drawn .ticket-content{color:#7a6b80}
+.ticket.drawn .tlabel{font-size:13px;color:var(--ink);font-family:"Jua",sans-serif}
+.ticket.drawn .tnum{font-size:10px;font-family:"Noto Sans KR",sans-serif}
 
-.confirm-bar{
-  margin-top:16px;
-  display:flex;
-  justify-content:center;
-}
-.confirm-bar .btn{
-  min-width:240px;
-  min-height:50px;
-  font-size:17px;
-}
+.confirm-bar{margin-top:16px;display:flex;justify-content:center}
+.confirm-bar .btn{min-width:230px;min-height:50px;font-size:16px}
 
-/* 사이드바: 경품 현황(1번 사진 카드 컬러 기반) */
 .side{display:grid;gap:14px}
 .sidecard{padding:16px}
-.sidecard h3{margin:0 0 12px;font-size:18px}
-.prize-list{display:grid;gap:9px}
+.sidecard h3{font-size:17px;margin:0 0 12px}
+.prize-list{display:grid;gap:8px}
 .prize-row{
-  border:2.5px solid var(--ink);
-  border-radius:16px;
-  padding:10px 12px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
+  border:2.5px solid var(--ink);border-radius:14px;
+  padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#fdf4fa;
 }
 .prize-row[data-rank="A"]{background:#ffeaf3}
 .prize-row[data-rank="B"]{background:#f3ebff}
 .prize-row[data-rank="C"]{background:#e7f5ff}
 .prize-row[data-rank="D"]{background:#e9fbf2}
 .prize-row[data-rank="E"]{background:#fff5e3}
-.prize-row[data-rank="OTHER"]{background:#fdf4fa}
 
-.prize-left{min-width:0}
-.prize-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.prize-badge{
-  display:inline-grid;
-  place-items:center;
-  padding:2px 9px;
-  border-radius:999px;
-  border:2px solid var(--ink);
-  background:#fff;
-  font-size:13px;
-  color:var(--ink);
+.prize-name{
+  display:inline-block;padding:2px 9px;border-radius:999px;
+  border:2px solid var(--ink);background:#fff;font-size:13px;color:var(--ink);
 }
-.prize-prob{
-  font-size:11px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:800;
-  color:#fff;
-  background:var(--ink);
-  padding:2px 7px;
-  border-radius:999px;
-}
-.prize-sub{
-  font-size:11px;
-  color:var(--ink-soft);
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:700;
-  margin-top:4px;
-  line-height:1.35;
-}
-.prize-count{
-  font-size:18px;
-  color:#f05c9f;
-  white-space:nowrap;
-}
+.prize-sub{font-size:11px;color:var(--ink-soft);font-family:"Noto Sans KR",sans-serif;font-weight:700;margin-top:3px}
+.prize-count{font-size:17px;color:#f05c9f;white-space:nowrap}
 
-.history{display:grid;gap:7px;max-height:220px;overflow:auto}
+.history{display:grid;gap:7px;max-height:240px;overflow:auto}
 .history-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  font-size:13px;
-  padding:6px 10px;
-  border-radius:10px;
-  background:#fff7fc;
-  border:2px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:13px;padding:6px 10px;border-radius:10px;
+  background:#fff7fc;border:2px solid var(--line);
 }
 .history-row span:last-child{color:#e84f96}
-.muted{
-  color:var(--ink-soft);
-  font-size:12px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:600;
-  line-height:1.5;
-}
+.muted{color:var(--ink-soft);font-size:12px;font-family:"Noto Sans KR",sans-serif;font-weight:600;line-height:1.5}
 
 .setup{margin-top:16px}
 .setup summary{
-  cursor:pointer;
-  font-size:14px;
-  color:var(--ink-soft);
-  list-style:none;
-  display:flex;
-  justify-content:space-between;
-  padding:8px 12px;
-  background:#fff5fb;
-  border:2px dashed #d4b0c7;
-  border-radius:12px;
+  cursor:pointer;font-size:14px;color:var(--ink-soft);list-style:none;
+  display:flex;justify-content:space-between;
+  padding:8px 12px;background:#fff5fb;border:2px dashed #d4b0c7;border-radius:12px;
 }
 .setup summary::-webkit-details-marker{display:none}
 .setup-body{padding-top:14px}
 .fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.field label{
-  display:block;
-  color:var(--ink-soft);
-  font-size:11px;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:700;
-  margin:0 0 4px;
-}
-.field input,.field select{
-  width:100%;
-  background:#fff;
-  border:2px solid var(--ink);
-  color:var(--ink);
-  border-radius:10px;
-  padding:9px;
-  min-height:42px;
-  font-family:"Noto Sans KR",sans-serif;
-}
+.field label{display:block;color:var(--ink-soft);font-size:11px;font-family:"Noto Sans KR",sans-serif;font-weight:700;margin:0 0 4px}
+.field input,.field select{width:100%;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px;min-height:42px;font-family:"Noto Sans KR",sans-serif}
 .prize-editor{display:grid;grid-template-columns:1fr 82px 36px;gap:6px;margin:7px 0}
-.prize-editor input{
-  min-width:0;
-  background:#fff;
-  border:2px solid var(--ink);
-  color:var(--ink);
-  border-radius:10px;
-  padding:9px;
-  min-height:42px;
-  font-family:"Noto Sans KR",sans-serif;
-}
-.remove{
-  border:2px solid var(--ink);
-  background:#ffd4e4;
-  color:var(--ink);
-  border-radius:10px;
-  font-weight:900;
-}
+.prize-editor input{min-width:0;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px;min-height:42px;font-family:"Noto Sans KR",sans-serif}
+.remove{border:2px solid var(--ink);background:#ffd4e4;color:var(--ink);border-radius:10px;font-weight:900}
 .setup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 /* ================= 쿠폰 오픈 모달 & 드래그 동시 두구두구 연출 ================= */
 .overlay{
-  position:fixed;
-  inset:0;
+  position:fixed;inset:0;
   background:radial-gradient(circle at 50% 42%,rgba(255,235,247,.95),rgba(232,208,245,.97));
-  display:none;
-  place-items:center;
-  padding:20px;
-  z-index:20;
-  backdrop-filter:blur(6px);
-  overflow:hidden;
+  display:none;place-items:center;padding:20px;z-index:20;
+  backdrop-filter:blur(6px);overflow:hidden;
 }
 .overlay.show{display:grid}
 
 .sunburst{
-  position:absolute;
-  width:150vmax;
-  height:150vmax;
-  background:repeating-conic-gradient(
-    from 0deg,
-    rgba(255,159,200,.28) 0deg 12deg,
-    rgba(255,255,255,0) 12deg 24deg
-  );
-  opacity:0;
-  pointer-events:none;
-  transition:opacity .2s ease;
+  position:absolute;width:150vmax;height:150vmax;
+  background:repeating-conic-gradient(from 0deg, rgba(255,159,200,.28) 0deg 12deg, rgba(255,255,255,0) 12deg 24deg);
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
   animation:spin 7s linear infinite;
 }
 .overlay.suspense .sunburst{opacity:1}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.open-stage{
-  position:relative;
-  z-index:5;
-  width:min(540px,100%);
-  text-align:center;
-}
-.open-title{
-  font-size:clamp(24px,4.5vw,32px);
-  margin:0 0 6px;
-  color:var(--ink);
-}
-.open-sub{
-  font-size:clamp(13px,2.4vw,15px);
-  color:var(--ink-soft);
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:700;
-  margin:0 0 22px;
-  line-height:1.5;
-}
+.open-stage{position:relative;z-index:5;width:min(540px,100%);text-align:center}
+.open-title{font-size:clamp(24px,4.5vw,32px);margin:0 0 6px;color:var(--ink)}
+.open-sub{font-size:clamp(13px,2.4vw,15px);color:var(--ink-soft);font-family:"Noto Sans KR",sans-serif;font-weight:700;margin:0 0 22px;line-height:1.5}
 
 .drum-text{
-  display:none;
-  margin:0 auto 12px;
-  font-size:clamp(26px,5vw,36px);
-  color:#ff5fa2;
-  -webkit-text-stroke:1px var(--ink);
-  letter-spacing:3px;
-  text-shadow:0 3px 0 #fff;
+  display:none;margin:0 auto 12px;font-size:clamp(26px,5vw,36px);
+  color:#ff5fa2;-webkit-text-stroke:1px var(--ink);
+  letter-spacing:3px;text-shadow:0 3px 0 #fff;
   animation:pulseDrum .22s ease-in-out infinite alternate;
 }
 .overlay.suspense .drum-text{display:block}
-@keyframes pulseDrum{
-  from{transform:scale(.95)}
-  to{transform:scale(1.08)}
-}
+@keyframes pulseDrum{from{transform:scale(.95)}to{transform:scale(1.08)}}
 
-/* 가로형 쿠폰 (가운데 흰 박스·일본어·초록 화살표 없음, 단일 톤 드래그) */
 .coupon-wrap{
-  position:relative;
-  width:100%;
-  max-width:460px;
-  aspect-ratio:1.95 / 1;
-  min-height:195px;
-  margin:0 auto;
-  border-radius:20px;
-  overflow:hidden;
+  position:relative;width:100%;max-width:460px;aspect-ratio:1.95 / 1;min-height:195px;
+  margin:0 auto;border-radius:20px;overflow:hidden;
   border:3.5px solid var(--ink);
-  box-shadow:0 10px 0 rgba(75,48,66,.18), 0 18px 40px rgba(158,92,136,.25);
-  background:#fff;
-  user-select:none;
-  -webkit-user-select:none;
-  touch-action:none;
-  cursor:grab;
+  box-shadow:0 10px 0 rgba(74,48,64,.18), 0 18px 40px rgba(158,92,136,.25);
+  background:#fff;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;
 }
 .coupon-wrap.dragging{cursor:grabbing}
-.coupon-wrap.shaking{
-  animation:drumShake .11s linear infinite;
-}
+.coupon-wrap.shaking{animation:drumShake .11s linear infinite}
 @keyframes drumShake{
   0%{transform:translate(0,0) rotate(0deg) scale(1.02)}
   25%{transform:translate(-5px,3px) rotate(-1.5deg) scale(1.03)}
@@ -564,156 +257,80 @@ button{cursor:pointer}
 }
 
 .coupon-result{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   background:radial-gradient(circle at 50% 50%, #fff 0%, #ffe6f2 60%, #e4ccff 100%);
   color:var(--ink);
 }
-.coupon-result .res-rank{
-  font-size:clamp(44px,10vw,64px);
-  color:#f05c9f;
-}
-.coupon-result .res-name{
-  font-size:18px;
-  background:#fff;
-  border:2.5px solid var(--ink);
-  padding:4px 16px;
-  border-radius:999px;
-}
+.coupon-result .res-rank{font-size:clamp(44px,10vw,64px);color:#f05c9f}
+.coupon-result .res-name{font-size:18px;background:#fff;border:2.5px solid var(--ink);padding:4px 16px;border-radius:999px}
 
 .suspense-blind{
-  position:absolute;
-  inset:0;
-  display:none;
-  align-items:center;
-  justify-content:center;
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
   background:radial-gradient(circle at 50% 50%, #fff1f8, #f2d2ff);
-  color:#f05c9f;
-  -webkit-text-stroke:2px var(--ink);
-  font-size:clamp(70px,14vw,98px);
-  z-index:2;
+  color:#f05c9f;-webkit-text-stroke:2px var(--ink);
+  font-size:clamp(70px,14vw,98px);z-index:2;
 }
 .overlay.suspense .suspense-blind{display:flex}
 
-/* 위쪽 단일 파스텔 핑크/라벤더 덮개 (NO.XX만 표시) */
+/* 단일 톤 덮개 (가운데 화살표·흰 박스·일본어 없음) */
 .coupon-cover{
-  position:absolute;
-  inset:0;
+  position:absolute;inset:0;
   background:linear-gradient(145deg,#ffb8dc 0%,#f596cb 58%,#e481d6 100%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  display:flex;align-items:center;justify-content:center;
   clip-path:inset(0 0 0 var(--cut, 0%));
-  transition:clip-path .28s ease;
-  pointer-events:none;
-  z-index:3;
+  transition:clip-path .28s ease;pointer-events:none;z-index:3;
 }
 .coupon-cover.dragging{transition:none}
 .coupon-cover::before{
-  content:"";
-  position:absolute;
-  inset:11px;
-  border:2.5px dashed rgba(255,255,255,.78);
-  border-radius:12px;
+  content:"";position:absolute;inset:11px;
+  border:2.5px dashed rgba(255,255,255,.78);border-radius:12px;
 }
 .cover-ticket-no{
-  font-size:clamp(36px,7vw,52px);
-  color:#fff;
+  font-size:clamp(36px,7vw,52px);color:#fff;
   -webkit-text-stroke:1.4px var(--ink);
-  text-shadow:0 3px 0 rgba(75,48,66,.28);
-  letter-spacing:2px;
+  text-shadow:0 3px 0 rgba(74,48,64,.28);letter-spacing:2px;
 }
 
 .open-count{margin:16px 0 12px;font-size:17px;color:var(--ink)}
 .open-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .open-actions .btn{min-width:138px;min-height:46px;font-size:16px}
 
-/* ================= 마지막 당첨 결과 화면 (2번 사진 하트 모양) ================= */
-.celebrate{
-  display:none;
-  flex-direction:column;
-  align-items:center;
-  gap:12px;
-}
+/* 마지막 당첨 결과 화면 (별 배지) */
+.celebrate{display:none;flex-direction:column;align-items:center;gap:12px}
 .celebrate.show{display:flex}
 .open-main.hide{display:none}
 
-.cel-heart-wrap{
-  position:relative;
-  width:min(270px,78vw);
-  aspect-ratio:1/1;
-  display:grid;
-  place-items:center;
-  filter:drop-shadow(0 8px 0 rgba(75,48,66,.16));
+.cel-star-wrap{
+  position:relative;width:min(280px,80vw);aspect-ratio:1/1;
+  display:grid;place-items:center;
+  filter:drop-shadow(0 8px 0 rgba(74,48,64,.16));
 }
-.cel-heart-wrap svg{
-  width:100%;
-  height:100%;
-  overflow:visible;
+.cel-star-wrap svg{width:100%;height:100%;overflow:visible}
+.cel-star-text{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding-top:14px;text-align:center;
 }
-.cel-heart-text{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding-top:10px;
-  text-align:center;
-}
-.cel-heart-rank{
-  font-size:clamp(42px,10vw,60px);
-  color:var(--ink);
-  line-height:1;
-}
-.cel-heart-sub{
-  font-size:clamp(14px,3.2vw,17px);
-  color:#6b4158;
-  font-family:"Noto Sans KR",sans-serif;
-  font-weight:900;
-  margin-top:4px;
-}
-.cel-title{
-  font-size:clamp(28px,5vw,36px);
-  color:#ff5fa2;
-  -webkit-text-stroke:1.2px var(--ink);
-  text-shadow:0 3px 0 #fff;
-  margin:0;
-}
-.cel-prize{
-  font-size:clamp(18px,3.8vw,22px);
-  color:var(--ink);
-  margin:0;
-}
+.cel-star-rank{font-size:clamp(40px,9.5vw,56px);color:var(--ink);line-height:1}
+.cel-star-sub{font-size:clamp(14px,3.2vw,16px);color:#6b4158;font-family:"Noto Sans KR",sans-serif;font-weight:900;margin-top:4px}
+.cel-title{font-size:clamp(28px,5vw,36px);color:#ff5fa2;-webkit-text-stroke:1.2px var(--ink);text-shadow:0 3px 0 #fff;margin:0}
+.cel-prize{font-size:clamp(18px,3.8vw,22px);color:var(--ink);margin:0}
 
 .toast{
-  position:fixed;
-  bottom:18px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#fff;
-  color:var(--ink);
-  border:2.5px solid var(--ink);
-  padding:9px 16px;
-  border-radius:999px;
-  font-size:13px;
-  box-shadow:0 4px 0 var(--ink);
-  display:none;
-  z-index:30;
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  background:#fff;color:var(--ink);border:2.5px solid var(--ink);
+  padding:9px 16px;border-radius:999px;font-size:13px;
+  box-shadow:0 4px 0 var(--ink);display:none;z-index:30;
 }
 
 @media(max-width:850px){
   .layout{grid-template-columns:1fr}
+  .side{grid-template-columns:1fr 1fr}
   .ticket-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media(max-width:520px){
   .app{padding:12px 10px 36px}
   .ticket-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .side{grid-template-columns:1fr}
   .fields{grid-template-columns:1fr 1fr}
 }
 </style>
@@ -722,59 +339,50 @@ button{cursor:pointer}
 <div class="app">
   <header class="top">
     <div class="brand">
-      <div class="logo">♡</div>
-      <div>
-        <h1>스페셜 땡이 쿠지</h1>
-        <small>오늘도 행운을 뽑아보세요!</small>
-      </div>
+      <div class="logo">☆</div>
+      <div><h1>KUJI DRAW</h1><small>ICHIBAN KUJI KIOSK</small></div>
     </div>
     <div class="top-actions">
       <button class="btn ghost" id="exportBtn">기록 내보내기</button>
-      <button class="btn pink" id="resetBtn">초기화</button>
+      <button class="btn primary" id="resetBtn">초기화</button>
     </div>
   </header>
 
-  <section class="hero">
-    <div>
-      <h2>♡ 하트 티켓을 골라 행운을 열어보세요!</h2>
-      <p>티켓을 선택하고 쿠폰을 오른쪽으로 드래그하면 당첨 결과가 공개됩니다.</p>
-    </div>
-    <div class="hero-right">
-      <div class="kiosk-status" id="kioskStatus"><em>0/1</em>개 선택됨</div>
-      <button class="btn lavender" id="randomBtn">랜덤 선택</button>
-    </div>
+  <section class="kiosk-bar">
+    <div class="kiosk-status" id="kioskStatus"><em>0/1</em>개의 쿠폰이 선택되었습니다.</div>
+    <button class="btn lavender" id="randomBtn">랜덤 선택</button>
   </section>
 
   <section class="stats">
     <div class="stat"><span>남은 티켓</span><strong id="remaining">0<em>장</em></strong></div>
     <div class="stat"><span>뽑은 티켓</span><strong id="drawn">0<em>장</em></strong></div>
-    <div class="stat"><span>전체 수량</span><strong id="totalCount">0<em>개</em></strong></div>
+    <div class="stat"><span>남은 경품</span><strong id="prizesLeft">0<em>개</em></strong></div>
   </section>
 
   <main class="layout">
     <section class="board">
       <div class="section-head">
-        <h3>♡ 쿠지 티켓 선택</h3>
-        <small id="boardHint">원하는 하트 티켓을 터치하세요</small>
+        <h3>☆ 쿠지 티켓 선택</h3>
+        <small id="boardHint">원하는 티켓을 터치해 선택하세요</small>
       </div>
       <div class="ticket-grid" id="ticketGrid"></div>
       <div class="confirm-bar">
-        <button class="btn mint" id="confirmSelectBtn" disabled>선택 완료 (쿠폰 오픈)</button>
+        <button class="btn green" id="confirmSelectBtn" disabled>선택 완료 (쿠폰 오픈)</button>
       </div>
 
       <details class="setup" id="setup">
-        <summary><span>⚙ 쿠지 설정 / 수량 편집</span><span>＋</span></summary>
+        <summary><span>⚙ 쿠지 설정 / 경품 수량 편집</span><span>＋</span></summary>
         <div class="setup-body">
-          <p class="muted">등급 이름과 수량을 수정한 뒤 새 쿠지로 시작할 수 있습니다.</p>
+          <p class="muted">각 등급의 이름과 수량을 입력한 뒤 새 쿠지로 시작하세요.</p>
           <div id="prizeEditors"></div>
           <button class="btn ghost" id="addPrize">＋ 등급 추가</button>
           <div class="fields" style="margin-top:12px">
-            <div class="field"><label for="lastPrize">라스트원상 이름</label><input id="lastPrize" placeholder="예: 라스트원상"></div>
-            <div class="field"><label for="lastEnabled">라스트원상 사용</label><select id="lastEnabled"><option value="no">사용 안 함</option><option value="yes">사용</option></select></div>
+            <div class="field"><label for="lastPrize">라스트원상 이름 (선택)</label><input id="lastPrize" placeholder="예: 라스트원상"></div>
+            <div class="field"><label for="lastEnabled">라스트원상 사용</label><select id="lastEnabled"><option value="yes">사용</option><option value="no">사용 안 함</option></select></div>
             <div class="field"><label for="ticketCount">티켓 총수</label><input id="ticketCount" disabled value="자동 계산"></div>
           </div>
           <div class="setup-actions">
-            <button class="btn pink" id="newGame">설정 저장 후 새 쿠지 시작</button>
+            <button class="btn primary" id="newGame">설정 저장 후 새 쿠지 시작</button>
             <button class="btn ghost" id="closeSetup">닫기</button>
           </div>
         </div>
@@ -782,14 +390,8 @@ button{cursor:pointer}
     </section>
 
     <aside class="side">
-      <section class="sidecard">
-        <h3>♡ 경품 &amp; 확률 현황</h3>
-        <div class="prize-list" id="prizeList"></div>
-      </section>
-      <section class="sidecard">
-        <h3>♡ 최근 추첨 결과</h3>
-        <div class="history" id="history"><p class="muted">아직 뽑은 티켓이 없습니다.</p></div>
-      </section>
+      <section class="sidecard"><h3>☆ 경품 현황</h3><div class="prize-list" id="prizeList"></div></section>
+      <section class="sidecard"><h3>☆ 최근 추첨 결과</h3><div class="history" id="history"><p class="muted">아직 뽑은 티켓이 없습니다.</p></div></section>
     </aside>
   </main>
 </div>
@@ -821,28 +423,27 @@ button{cursor:pointer}
       <div class="open-count">1 / 1</div>
       <div class="open-actions" id="openActions">
         <button class="btn yellow" id="manualOpenBtn">쿠폰 오픈</button>
-        <button class="btn mint" id="autoOpenBtn">자동 오픈</button>
+        <button class="btn green" id="autoOpenBtn">자동 오픈</button>
       </div>
       <div style="margin-top:12px" id="cancelWrap">
         <button class="btn ghost" id="cancelOpenBtn">다시 고르기</button>
       </div>
     </div>
 
-    <!-- 마지막 당첨 결과 화면 (2번 사진 하트 모양) -->
     <div class="celebrate" id="celebrate">
-      <div class="cel-heart-wrap">
-        <svg viewBox="0 0 120 112" aria-hidden="true">
-          <path d="M60 100 C60 100 12 69 12 36 C12 18 27 8 42 8 C51 8 57 13 60 20 C63 13 69 8 78 8 C93 8 108 18 108 36 C108 69 60 100 60 100 Z" fill="#f4b6ff" stroke="#4b3042" stroke-width="6.5" stroke-linejoin="round"/>
-          <ellipse cx="32" cy="30" rx="8" ry="5" transform="rotate(-32 32 30)" fill="rgba(255,255,255,0.85)"/>
+      <div class="cel-star-wrap">
+        <svg viewBox="0 0 120 116" aria-hidden="true">
+          <path d="M60 10 L74.5 40.5 L108 45 L83.5 68 L89.5 101 L60 85 L30.5 101 L36.5 68 L12 45 L45.5 40.5 Z" fill="#f4b6ff" stroke="#4a3040" stroke-width="6.5" stroke-linejoin="round"/>
+          <ellipse cx="44" cy="48" rx="7" ry="4.5" transform="rotate(-25 44 48)" fill="rgba(255,255,255,0.85)"/>
         </svg>
-        <div class="cel-heart-text">
-          <div class="cel-heart-rank" id="celBadge">A</div>
-          <div class="cel-heart-sub" id="celHeartSub">당첨!</div>
+        <div class="cel-star-text">
+          <div class="cel-star-rank" id="celBadge">A</div>
+          <div class="cel-star-sub" id="celStarSub">당첨!</div>
         </div>
       </div>
       <h2 class="cel-title">축하합니다!</h2>
       <p class="cel-prize" id="celPrize">A상 당첨</p>
-      <button class="btn mint" id="doneBtn" style="min-width:190px;margin-top:6px">확인</button>
+      <button class="btn green" id="doneBtn" style="min-width:180px;margin-top:8px">확인</button>
     </div>
   </div>
 </div>
@@ -850,21 +451,15 @@ button{cursor:pointer}
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY='kuji-draw-state-heart-v3';
+const KEY='kuji-draw-state-v2';
 const defaultPrizes=[
   {name:'A상',count:1},
   {name:'B상',count:2},
   {name:'C상',count:3},
   {name:'D상',count:4},
-  {name:'E상',count:5}
+  {name:'E상',count:5},
+  {name:'F상',count:8}
 ];
-const prizeMeta={
-  'A상':{rank:'A',desc:'호캉스'},
-  'B상':{rank:'B',desc:'신발 / 카드지갑'},
-  'C상':{rank:'C',desc:'잠옷 / 장갑 / 텀블러'},
-  'D상':{rank:'D',desc:'립밤 / 커피 사주기 쿠폰 / 밥 사주기 쿠폰 / 간식 사주기 쿠폰'},
-  'E상':{rank:'E',desc:'꽝 3개 / 존댓말 쓰기 쿠폰 / 무조건 YES 쿠폰'}
-};
 
 let state=null;
 let editorRows=[];
@@ -875,12 +470,17 @@ let isDragging=false, dragStartX=0, currentPct=0;
 
 const $=id=>document.getElementById(id);
 
-function heartSVG(){
-  return `<svg class="heart-svg" viewBox="0 0 120 112" aria-hidden="true">
-    <path class="heart-fill" d="M60 100 C60 100 12 69 12 36 C12 18 27 8 42 8 C51 8 57 13 60 20 C63 13 69 8 78 8 C93 8 108 18 108 36 C108 69 60 100 60 100 Z"/>
-    <ellipse class="heart-shine" cx="32" cy="30" rx="8" ry="5" transform="rotate(-32 32 30)"/>
-    <path class="heart-outline" d="M60 100 C60 100 12 69 12 36 C12 18 27 8 42 8 C51 8 57 13 60 20 C63 13 69 8 78 8 C93 8 108 18 108 36 C108 69 60 100 60 100 Z"/>
+function starSVG(){
+  return `<svg class="star-svg" viewBox="0 0 120 116" aria-hidden="true">
+    <path class="star-fill" d="M60 10 L74.5 40.5 L108 45 L83.5 68 L89.5 101 L60 85 L30.5 101 L36.5 68 L12 45 L45.5 40.5 Z"/>
+    <ellipse class="star-shine" cx="44" cy="48" rx="7" ry="4.5" transform="rotate(-25 44 48)"/>
+    <path class="star-outline" d="M60 10 L74.5 40.5 L108 45 L83.5 68 L89.5 101 L60 85 L30.5 101 L36.5 68 L12 45 L45.5 40.5 Z"/>
   </svg>`;
+}
+
+function getRankKey(name){
+  const ch=String(name).trim().charAt(0).toUpperCase();
+  return ['A','B','C','D','E'].includes(ch)?ch:'OTHER';
 }
 
 function shuffle(a){
@@ -920,17 +520,11 @@ function load(){
       return;
     }
   }catch(e){}
-  makeGame(defaultPrizes,'라스트원상',false);
+  makeGame(defaultPrizes,'라스트원상',true);
 }
 
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function formatPct(num,den){
-  if(!den) return '0%';
-  const v=(num/den)*100;
-  return Number.isInteger(v)? `${v}%` : `${v.toFixed(1)}%`;
 }
 
 function render(){
@@ -940,11 +534,11 @@ function render(){
 
   $('remaining').innerHTML=left+'<em>장</em>';
   $('drawn').innerHTML=done+'<em>장</em>';
-  $('totalCount').innerHTML=total+'<em>개</em>';
-  $('boardHint').textContent=left?`총 ${total}장 중 ${left}장 남음`:'모든 티켓을 뽑았습니다!';
+  $('prizesLeft').innerHTML=state.prizes.reduce((n,p)=>n+p.remaining,0)+'<em>개</em>';
+  $('boardHint').textContent=left?`총 ${total}장 · ${done}장 추첨 완료`:'모든 티켓을 뽑았습니다';
 
   if(selectedIndex!==null && state.tickets[selectedIndex]?.drawn) selectedIndex=null;
-  $('kioskStatus').innerHTML=`<em>${selectedIndex!==null?1:0}/1</em>개 선택됨`;
+  $('kioskStatus').innerHTML=`<em>${selectedIndex!==null?1:0}/1</em>개의 쿠폰이 선택되었습니다.`;
   $('confirmSelectBtn').disabled=(selectedIndex===null);
   $('randomBtn').disabled=(left===0);
 
@@ -958,9 +552,9 @@ function render(){
     b.disabled=t.drawn;
     if(t.drawn){
       const shown=t.revealedPrize||t.prize;
-      b.innerHTML=`${heartSVG()}<div class="ticket-content"><span class="tnum">${escapeHtml(shown)}</span><span class="tlabel">NO.${numStr}</span></div>`;
+      b.innerHTML=`${starSVG()}<div class="ticket-content"><span class="tlabel">${escapeHtml(shown)}</span><span class="tnum">NO.${numStr}</span></div>`;
     }else{
-      b.innerHTML=`${heartSVG()}<div class="ticket-content"><span class="tnum">${numStr}</span><span class="tlabel">OPEN</span></div>`;
+      b.innerHTML=`${starSVG()}<div class="ticket-content"><span class="tnum">${numStr}</span><span class="tlabel">OPEN</span></div>`;
       b.addEventListener('click',()=>{
         selectedIndex=(selectedIndex===i)?null:i;
         render();
@@ -971,36 +565,19 @@ function render(){
 
   $('prizeList').innerHTML='';
   state.prizes.forEach(p=>{
-    const meta=prizeMeta[p.name]||{rank:'OTHER',desc:`초기 ${p.count}개`};
     const row=document.createElement('div');
     row.className='prize-row';
-    row.dataset.rank=meta.rank;
-    row.innerHTML=`
-      <div class="prize-left">
-        <div class="prize-top">
-          <span class="prize-badge">${escapeHtml(p.name)}</span>
-          <span class="prize-prob">${formatPct(p.count,total)}</span>
-        </div>
-        <div class="prize-sub">${escapeHtml(meta.desc)}</div>
-      </div>
-      <div class="prize-count">${p.remaining} / ${p.count}</div>
-    `;
+    row.dataset.rank=getRankKey(p.name);
+    row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">초기 ${p.count}개</div></div><div class="prize-count">${p.remaining} / ${p.count}</div>`;
+    row.querySelector('.prize-name').textContent=p.name;
     $('prizeList').appendChild(row);
   });
   if(state.lastEnabled){
     const row=document.createElement('div');
     row.className='prize-row';
     row.dataset.rank='OTHER';
-    row.innerHTML=`
-      <div class="prize-left">
-        <div class="prize-top">
-          <span class="prize-badge">${escapeHtml(state.lastName)}</span>
-          <span class="prize-prob">마지막 1장</span>
-        </div>
-        <div class="prize-sub">마지막 티켓 전용 보너스</div>
-      </div>
-      <div class="prize-count">1</div>
-    `;
+    row.innerHTML=`<div><div class="prize-name"></div><div class="prize-sub">마지막 티켓 전용</div></div><div class="prize-count">1</div>`;
+    row.querySelector('.prize-name').textContent=state.lastName;
     $('prizeList').appendChild(row);
   }
 
@@ -1014,7 +591,7 @@ $('randomBtn').onclick=()=>{
   if(!avail.length) return;
   selectedIndex=avail[Math.floor(Math.random()*avail.length)];
   render();
-  showToast(`NO.${String(selectedIndex+1).padStart(2,'0')} 하트 티켓이 선택되었습니다!`);
+  showToast(`NO.${String(selectedIndex+1).padStart(2,'0')} 티켓이 선택되었습니다.`);
 };
 
 $('confirmSelectBtn').onclick=()=>{
@@ -1033,7 +610,7 @@ function setSuspense(on){
   $('couponWrap').classList.toggle('shaking', on);
   if(on){
     $('openTitle').textContent='결과 확인 중...';
-    $('openSub').textContent='과연 어떤 행운이 나올까요?';
+    $('openSub').textContent='과연 어떤 상품이 나올까요?';
   }else{
     $('openTitle').textContent='쿠폰을 오픈합니다.';
     $('openSub').innerHTML='쿠폰을 오른쪽으로 드래그하거나<br>\'쿠폰 오픈\' 버튼을 눌러주세요.';
@@ -1058,8 +635,8 @@ function openCouponModal(i){
   $('resRank').textContent=rank;
   $('resName').textContent=prize+' 당첨!';
   $('celBadge').textContent=rank;
-  $('celHeartSub').textContent=prize+' 당첨!';
-  $('celPrize').textContent=isLast?`${prize} (라스트원상)`:`${prize} 당첨!`;
+  $('celStarSub').textContent=prize+' 당첨!';
+  $('celPrize').textContent=isLast?`${prize} (라스트원상)`:`${prize} 당첨`;
 
   setSuspense(false);
   $('couponWrap').classList.remove('dragging');
@@ -1214,13 +791,13 @@ $('newGame').onclick=()=>{
   if(!confirm('새 쿠지를 시작하면 현재 추첨 진행 상황이 초기화됩니다. 계속할까요?'))return;
   makeGame(clean,$('lastPrize').value.trim()||'라스트원상',$('lastEnabled').value==='yes');
   $('setup').open=false;
-  showToast('새 쿠지가 준비되었습니다!');
+  showToast('새 쿠지가 준비되었습니다.');
 };
 $('closeSetup').onclick=()=>$('setup').open=false;
 $('resetBtn').onclick=()=>{
   if(confirm('현재 추첨 기록과 진행 상황을 모두 초기화할까요?')){
-    makeGame(state.prizes.map(p=>({name:p.name,count:p.count})),state.lastName,state.lastEnabled);
-    showToast('쿠지가 초기화되었습니다!');
+    makeGame(state.prizes.map(p=>({name:p.name,count:p.count})),'라스트원상',state.lastEnabled);
+    showToast('쿠지가 초기화되었습니다.');
   }
 };
 $('exportBtn').onclick=()=>{
@@ -1230,13 +807,13 @@ $('exportBtn').onclick=()=>{
   a.download='kuji-draw-history.json';
   a.click();
   URL.revokeObjectURL(a.href);
-  showToast('추첨 기록을 저장했습니다!');
+  showToast('추첨 기록을 저장했습니다.');
 };
 
 load();
-renderEditors(state.prizes.map(p=>({name:p.name,count:p.count})));
-$('lastPrize').value=state.lastName||'라스트원상';
-$('lastEnabled').value=state.lastEnabled?'yes':'no';
+renderEditors(defaultPrizes);
+$('lastPrize').value='라스트원상';
+$('lastEnabled').value='yes';
 render();
 </script>
 </body>
